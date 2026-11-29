@@ -1,10 +1,10 @@
 #include "Bow.h"
 #include "Arrow.h"
-Bow::Bow(Game* g, Rectangle b, int a) :
-	SceneObject(g,b,g->getTexture(Game::TextureName::BOW)), numArrows(a)
+Bow::Bow(PlayState* g, Rectangle b, int a) :
+	SceneObject(g,b,g->getTexture(PlayState::TextureName::BOW)), numArrows(a)
 {}
-Bow::Bow(Game* g, std::istream& in)
-	: SceneObject(g,in, g->getTexture(Game::TextureName::BOW))
+Bow::Bow(PlayState* g, std::istream& in)
+	: SceneObject(g,in, g->getTexture(PlayState::TextureName::BOW))
 {
 	float v; int n; bool s;
 	if (!(in >> v >> n >> s)) throw "Error al leer parámetros";
@@ -66,7 +66,7 @@ void Bow::Shoot()
 	{
 		// TopleftCorner - parte width del arco para que salga desde el medio 
 		game->AddObject(
-			new Arrow(game, Rectangle{ Point2D<float>{body.getTopLeftCorner() + Point2D<float>(0,body.getHeight() / 4)},Game::ARROW_WIDTH,Game::ARROW_HEIGHT })
+			new Arrow(game, Rectangle{ Point2D<float>{body.getTopLeftCorner() + Point2D<float>(0,body.getHeight() / 4)},PlayState::ARROW_WIDTH,PlayState::ARROW_HEIGHT })
 		);
 		// Desarma el arco
 		strung = false;

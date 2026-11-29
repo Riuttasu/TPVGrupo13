@@ -108,7 +108,7 @@
     <ClCompile Include="Balloon.cpp" />
     <ClCompile Include="Bow.cpp" />
     <ClCompile Include="Butterfly.cpp" />
-    <ClCompile Include="game.cpp" />
+    <ClCompile Include="PlayState.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="InfoBar.cpp" />
     <ClCompile Include="main.cpp" />

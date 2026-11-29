@@ -1,14 +1,14 @@
 #include "Butterfly.h"
 
 // constructor de la mariposa
-Butterfly::Butterfly(Game* g, Rectangle b, Vector2D<float> velY, int type)
-	: MobileObject(g, b, g->getTexture(Game::TextureName::BUTTERFLY), velY), type(type)
+Butterfly::Butterfly(PlayState* g, Rectangle b, Vector2D<float> velY, int type)
+	: MobileObject(g, b, g->getTexture(PlayState::TextureName::BUTTERFLY), velY), type(type)
 {
 	this->type = type % 4; // por si se introduce un tipo fuera de rango
 	pointsHit = -5; // Resta puntos cuando le disparan
 }
-Butterfly::Butterfly(Game* g, std::istream& in)
-	: MobileObject(g,in, g->getTexture(Game::TextureName::BUTTERFLY))
+Butterfly::Butterfly(PlayState* g, std::istream& in)
+	: MobileObject(g,in, g->getTexture(PlayState::TextureName::BUTTERFLY))
 {
 	int c, a, t; bool s;
 	if (!(in >> c >> s >> a >> t)) throw "Error al leer parámetros";

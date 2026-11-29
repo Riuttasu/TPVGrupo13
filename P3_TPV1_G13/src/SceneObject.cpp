@@ -1,9 +1,9 @@
 #include "SceneObject.h"
 #include "GameErrors.h"
-SceneObject::SceneObject(Game* g, Rectangle b, Texture* t)
+SceneObject::SceneObject(PlayState* g, Rectangle b, Texture* t)
 	: GameObject(g), body(b), texture(t)
 {}
-SceneObject::SceneObject(Game* g, std::istream& in, Texture* t)
+SceneObject::SceneObject(PlayState* g, std::istream& in, Texture* t)
 	: GameObject(g), texture(t)
 {
 	float x, y; int h, w;

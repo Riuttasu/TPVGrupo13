@@ -6,15 +6,15 @@
 #include "rectangle.h"
 #include "vector2D.h"
 // Declaraciones anticipadas
-class Game; 
+class PlayState; 
 class Arrow : public MobileObject
 {
 private:
 	int combo = 1; // Para sumar mas puntos
 public:
 	// Constructora
-	Arrow(Game* g, Rectangle b, Vector2D<float> s = Vector2D(0.3f, 0.0f));
-	Arrow(Game* g, std::istream& in);
+	Arrow(PlayState* g, Rectangle b, Vector2D<float> s = Vector2D(0.3f, 0.0f));
+	Arrow(PlayState* g, std::istream& in);
 	// Logica
 	bool update(float delta) override;
 	void hitLogic(SceneObject* hit);

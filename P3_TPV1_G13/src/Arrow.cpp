@@ -1,9 +1,9 @@
 #include "Arrow.h"
-Arrow::Arrow(Game* g, Rectangle b, Vector2D<float> s) :
-	MobileObject(g, b, g->getTexture(Game::TextureName::ARROW), s)
+Arrow::Arrow(PlayState* g, Rectangle b, Vector2D<float> s) :
+	MobileObject(g, b, g->getTexture(PlayState::TextureName::ARROW), s)
 {}
-Arrow::Arrow(Game* g, std::istream& in)
-	: MobileObject(g,in,g->getTexture(Game::TextureName::ARROW))
+Arrow::Arrow(PlayState* g, std::istream& in)
+	: MobileObject(g,in,g->getTexture(PlayState::TextureName::ARROW))
 {
 	int c;
 	if (!(in >> c)) throw "Error al leer parámetros";

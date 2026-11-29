@@ -6,7 +6,7 @@
 #include "rectangle.h"
 #include "texture.h"
 // Declaraciones anticipadas
-class Game;
+class PlayState;
 // Clase principal
 class Balloon : public MobileObject
 {
@@ -18,8 +18,8 @@ private:
 	float accumulatedTime = 0; // tiempo que ha pasado para la animación de la explosión del globo
 public:
 	// constructor
-	Balloon(Game* g, Rectangle b, Vector2D<float> velY, int color);
-	Balloon(Game* g, std::istream& in);
+	Balloon(PlayState* g, Rectangle b, Vector2D<float> velY, int color);
+	Balloon(PlayState* g, std::istream& in);
 	// no hay que hacer destructor, xq no hay memoria dinámica
 
 	// renderiza el globo en pantalla

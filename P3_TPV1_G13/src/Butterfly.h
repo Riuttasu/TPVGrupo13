@@ -6,7 +6,7 @@
 #include "rectangle.h"
 #include "texture.h"
 // Declaraciones anticipadas
-class Game;
+class PlayState;
 // Clase principal
 
 class Butterfly : public MobileObject
@@ -21,8 +21,8 @@ private:
 	float randomTimer = 0; // tiempo en el que puede cambiar de dirección
 public:
 	//constructor
-	Butterfly(Game* g, Rectangle b, Vector2D<float> velY, int type);
-	Butterfly(Game* g, std::istream& in);
+	Butterfly(PlayState* g, Rectangle b, Vector2D<float> velY, int type);
+	Butterfly(PlayState* g, std::istream& in);
 	// no hay que hacer destructor, xq no hay memoria dinámica
 
 	// renderiza a la mariposa en pantalla

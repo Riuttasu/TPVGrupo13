@@ -5,7 +5,7 @@
 #include "GameObject.h"
 #include "rectangle.h"
 // Declaraciones anticipadas
-class Game;
+class PlayState;
 class Texture;
 // Clase principal
 class SceneObject: public GameObject
@@ -15,8 +15,8 @@ protected:
 	Texture* texture;
 	int pointsHit = 0; // Puntos por ser colisionado
 public:
-	SceneObject(Game* g, Rectangle b, Texture* t);
-	SceneObject(Game* g, std::istream& in, Texture* t); // Constructora por guardado
+	SceneObject(PlayState* g, Rectangle b, Texture* t);
+	SceneObject(PlayState* g, std::istream& in, Texture* t); // Constructora por guardado
 	virtual ~SceneObject() = default; // Destructora virtual
 	void render() const override;
 	virtual bool hit(const Rectangle& c);

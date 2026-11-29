@@ -9,6 +9,7 @@
 #include <list>
 #include <format>
 #include <random> // para generar valores aleatorios
+#include "GameState.h"
 #include "vector2D.h"
 #include "rectangle.h"
 #include "texture.h"
@@ -24,7 +25,7 @@ class InfoBar;
 /**
  * Clase principal del juego.
  */
-class Game
+class PlayState : public GameState
 {
 public:
 	// Número de actualizaciones por segundo
@@ -85,8 +86,8 @@ private:
 	int butterflies = 0; // Numero mariposas 
 	int goal = 0; // Puntos a los que llegar
 public:
-	Game();
-	~Game();
+	PlayState();
+	~PlayState();
 
 	// Obtiene una textura por su nombre
 	Texture* getTexture(TextureName name) const;
@@ -114,7 +115,7 @@ public:
 
 
 inline Texture*
-Game::getTexture(TextureName name) const
+PlayState::getTexture(TextureName name) const
 {
 	return textures[name];
 }

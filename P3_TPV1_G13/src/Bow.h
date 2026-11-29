@@ -1,11 +1,11 @@
 #pragma once
 #ifndef BOW_H
-#include "game.h"
+#include "PlayState.h"
 #include "SceneObject.h"
 #include "rectangle.h"
 #include <SDL3/SDL.h>
 // Declaraciones anticipadas
-class Game;
+class PlayState;
 class Bow : public SceneObject
 {
 private:
@@ -15,8 +15,8 @@ private:
 	bool strung = false; // Si esta armado o no
 public:
 	// Constructora
-	Bow(Game* game, Rectangle b, int a);
-	Bow(Game* g, std::istream& in);
+	Bow(PlayState* game, Rectangle b, int a);
+	Bow(PlayState* g, std::istream& in);
 	// Getters
 	int GetArrowNum() const { return numArrows; };
 	// Setters

@@ -6,12 +6,12 @@
 // Basada en Plantilla de proyecto con SDL
 //
 #include <SDL3/SDL.h>
-#include "game.h"
+#include "PlayState.h"
 using namespace std;
 int main(int argc, char* argv[])
 {
 	try {
-		Game().run();
+		PlayState().run();
 	}
 	catch (const exception& e) {
 		cout << e.what() << endl; // Lo pone por consola

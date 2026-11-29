@@ -1,8 +1,8 @@
 #include "MobileObject.h"
-MobileObject::MobileObject(Game* g, Rectangle b, Texture* t, Vector2D<float> s)
+MobileObject::MobileObject(PlayState* g, Rectangle b, Texture* t, Vector2D<float> s)
 	: SceneObject(g,b,t), speed(s)
 {}
-MobileObject::MobileObject(Game* g, std::istream& in, Texture* t)
+MobileObject::MobileObject(PlayState* g, std::istream& in, Texture* t)
 	: SceneObject(g, in, t)
 {
 	float x, y;

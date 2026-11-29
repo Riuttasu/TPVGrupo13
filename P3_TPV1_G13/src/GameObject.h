@@ -2,16 +2,16 @@
 #ifndef GAMEOBJECT_H
 #define GAMEOBJECT_H
 // Includes
-#include "game.h"
+#include "PlayState.h"
 // Declaración anticipada
-class Game;
+class PlayState;
 // Clase 
 class GameObject
 {
 protected:
-	Game* game;
+	PlayState* game;
 public:
-	GameObject(Game* g);
+	GameObject(PlayState* g);
 	virtual ~GameObject() = default; // Destructora virtual importante
 	virtual void render() const;
 	virtual bool update(float delta) = 0; // Funcion puramente virtual

@@ -1,4 +1,4 @@
-#include "game.h"
+#include "PlayState.h"
 using namespace std;
 // Includes
 #include <string>
@@ -30,7 +30,7 @@ struct TextureSpec
 	int ncols = 1;
 };
 
-constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
+constexpr array<TextureSpec, PlayState::NUM_TEXTURES> textureList{
 	TextureSpec{"bow.png", 1, 2},
 	{"arrow.png"},
 	TextureSpec{"balloons.png", 7, 6},
@@ -39,7 +39,7 @@ constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
 
 // generador de números aleatorios
 
-Game::Game()
+PlayState::PlayState()
 	: exit(false),  points(0), level(1), randomGen(random_device{}())
 {
 	// Lee archivo para inicializar valores de archivo si existe el nivel 1
@@ -89,7 +89,7 @@ Game::Game()
 	infobar = new InfoBar(this,engine,font); // Infobar es un gameobject va externo a la lista
 }
 
-Game::~Game()
+PlayState::~PlayState()
 {
 	//  liberar la memoria reservada por la clase
 	TTF_CloseFont(font);
@@ -105,7 +105,7 @@ Game::~Game()
 }
 
 void
-Game::render() const
+PlayState::render() const
 {
 	SDL_RenderClear(renderer);
 	// Delegacion de render a objetos
@@ -116,7 +116,7 @@ Game::render() const
 }
 
 void
-Game::update(float delta)
+PlayState::update(float delta)
 {
 	// Comprueba el objetivo
 	if (points >= goal) nextLevel();
@@ -134,7 +134,7 @@ Game::update(float delta)
 	addBalloonLogic(delta);
 }
 void
-Game::addBalloonLogic(float delta)
+PlayState::addBalloonLogic(float delta)
 {
 	static float timeLastBalloon = 0; // Static hace que mantenga el valor entre las llamadas
 	timeLastBalloon += delta;
@@ -149,7 +149,7 @@ Game::addBalloonLogic(float delta)
 	}
 }
 void
-Game::run()
+PlayState::run()
 {
 	// bucle principal
 	while (!exit) {
@@ -170,7 +170,7 @@ Game::run()
 }
 
 void
-Game::handleEvents()
+PlayState::handleEvents()
 {
 	SDL_Event event; // evento
 	while (SDL_PollEvent(&event)) {
@@ -190,12 +190,12 @@ Game::handleEvents()
 	}
 }
 void
-Game::AddObject(SceneObject* obj)
+PlayState::AddObject(SceneObject* obj)
 {
 	objects.push_back(obj);
 }
 void
-Game::spawnButterflies()
+PlayState::spawnButterflies()
 {
 	for (int i = 0;i < butterflies;++i)
 	{ 
@@ -208,18 +208,18 @@ Game::spawnButterflies()
 	}
 }
 int
-Game::getArrows() const
+PlayState::getArrows() const
 {
 	if (bow) return bow->GetArrowNum();
 	else return -1;
 }
 void
-Game::addPoints(int delta)
+PlayState::addPoints(int delta)
 {
 	points += delta;
 }
 bool
-Game::checkCollision(const Rectangle& rect,int combo = 0)
+PlayState::checkCollision(const Rectangle& rect,int combo = 0)
 {
 	// comprueba si hay algún objeto que colisione con el rectangulo dado
 	for (SceneObject* o : objects){
@@ -231,7 +231,7 @@ Game::checkCollision(const Rectangle& rect,int combo = 0)
 	return false; // si no hay colisiones
 }
 bool
-Game::nextLevel()
+PlayState::nextLevel()
 {
 	if (!ifstream(string(LEVEL_ROOT) + to_string(level + 1) + ".txt"s)) return false; // No existe el siguiente nivel
 	// Limpieza de objetos antiguos
@@ -251,7 +251,7 @@ Game::nextLevel()
 	return true;
 }
 void
-Game::loadLevel(int levelNum)
+PlayState::loadLevel(int levelNum)
 {
 	// Busca un archivo con ese nombre en LEVEL_ROOT, si no hay tira exception
 	string filename = LEVEL_ROOT + to_string(levelNum) + ".txt";
@@ -308,7 +308,7 @@ Game::loadLevel(int levelNum)
 	cout << "Nivel " << levelNum << " cargado, objetivo: " << goal << endl;
 }
 void
-Game::saveGame() const
+PlayState::saveGame() const
 {
 	// ostream crea el archivo si no existe, o lo limpia si si
 	ofstream savefile(string(SAVE_ROOT) + "saved.txt");
@@ -322,7 +322,7 @@ Game::saveGame() const
 	}
 }
 void 
-Game::loadGame()
+PlayState::loadGame()
 {
 	// Abre el archivo
 	ifstream savefile(string(SAVE_ROOT) + "saved.txt");
