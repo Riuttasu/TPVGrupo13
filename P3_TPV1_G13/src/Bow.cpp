@@ -65,7 +65,7 @@ void Bow::Shoot()
 	if (game)
 	{
 		// TopleftCorner - parte width del arco para que salga desde el medio 
-		game->AddObject(
+		game->addObject(
 			new Arrow(game, Rectangle{ Point2D<float>{body.getTopLeftCorner() + Point2D<float>(0,body.getHeight() / 4)},PlayState::ARROW_WIDTH,PlayState::ARROW_HEIGHT })
 		);
 		// Desarma el arco

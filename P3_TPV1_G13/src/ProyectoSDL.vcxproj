@@ -121,6 +121,7 @@
     <ClCompile Include="MobileObject.cpp" />
     <ClCompile Include="rectangle.cpp" />
     <ClCompile Include="SceneObject.cpp" />
+    <ClCompile Include="SDLApplication.cpp" />
     <ClCompile Include="texture.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -141,6 +142,7 @@
     <ClInclude Include="PlayState.h" />
     <ClInclude Include="rectangle.h" />
     <ClInclude Include="SceneObject.h" />
+    <ClInclude Include="SDLApplication.h" />
     <ClInclude Include="texture.h" />
     <ClInclude Include="vector2D.h" />
   </ItemGroup>

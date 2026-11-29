@@ -1,10 +1,10 @@
 #include "InfoBar.h"
 
-InfoBar::InfoBar(PlayState* g,TTF_TextEngine* e, TTF_Font* f) : GameObject(g), engine(e), font (f)
+InfoBar::InfoBar(PlayState* g, TTF_Font* f) : GameObject(g), engine(e), font (f)
 { 
 	arrows = Rectangle(Point2D<float>(game->WINDOW_WIDTH / 15,game->WINDOW_HEIGHT/30), 
 		game->ARROW_WIDTH, game->ARROW_HEIGHT/2);
-	text = TTF_CreateText(engine, font, "0", 0);
+	text = TTF_CreateText(SDLApplication::getEngine(), font, "0", 0);
 }
 InfoBar::~InfoBar()
 {

@@ -2,9 +2,6 @@
 #ifndef GAME_H
 #define GAME_H
 
-#include <SDL3/SDL.h>
-#include <SDL3_ttf/SDL_textengine.h>
-#include <array>
 #include <fstream>
 #include <list>
 #include <format>
@@ -12,7 +9,6 @@
 #include "GameState.h"
 #include "vector2D.h"
 #include "rectangle.h"
-#include "texture.h"
 // Objetos
 
 // Declaraciones anticipadas
@@ -43,21 +39,8 @@ public:
 	// ints aleatorios
 	int randomInt(int min, int max) { return std::uniform_int_distribution<int>(min, max)(randomGen); }
 	//
-	enum TextureName
-	{
-		BOW = 0,
-		ARROW,
-		BALLOON,
-		BUTTERFLY,
-		NUM_TEXTURES
-	};
 
 private:
-	SDL_Window* window;
-	SDL_Renderer* renderer;
-	std::array<Texture*, NUM_TEXTURES> textures;
-	TTF_Font* font;
-	TTF_TextEngine* engine;
 	// Bucle principal
 	void render() const;
 	void update(float delta);
@@ -89,18 +72,14 @@ public:
 	PlayState();
 	~PlayState();
 
-	// Obtiene una textura por su nombre
-	Texture* getTexture(TextureName name) const;
 	// Obtiene el numero de flechas
 	int getArrows() const;
 	// Añade puntos
 	void addPoints(int delta);
 	int getBalPoints() const { return balloonPoints; }
 	int getPoints() const { return points; }
-	// Ejecuta el bucle principal del juego
-	void run();
 	// anade una flecha a la escena en la posicion dada como esquina superior izquierda
-	void AddObject(SceneObject* obj);
+	void addObject(SceneObject* obj);
 	void spawnButterflies(); // Spawnea el número de mariposas dadas por el nivel 
 	// Comprueba si hay algún objeto colocado en ese rectángulo
 	bool checkCollision(const Rectangle& rect, int combo) ;
@@ -114,9 +93,5 @@ public:
 };
 
 
-inline Texture*
-PlayState::getTexture(TextureName name) const
-{
-	return textures[name];
-}
+
 #endif // GAME_H

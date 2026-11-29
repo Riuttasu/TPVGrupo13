@@ -84,7 +84,7 @@ PlayState::PlayState()
 	}
 	// creacion de los objetos del juego
 	bow = new Bow(this, Rectangle(Point2D<float>(WINDOW_WIDTH / 15, WINDOW_HEIGHT / 2), BOW_WIDTH, BOW_HEIGHT), maxArrows);
-	AddObject(bow); // Lo añade a la lista de objetos
+	addObject(bow); // Lo añade a la lista de objetos
 	spawnButterflies();
 	infobar = new InfoBar(this,engine,font); // Infobar es un gameobject va externo a la lista
 }
@@ -145,7 +145,7 @@ PlayState::addBalloonLogic(float delta)
 		int color = uniform_int_distribution<int>(0, 6)(randomGen); // color aleatorio entre 0 y 6
 		Vector2D<float> velY(0, -uniform_real_distribution<float>(balloonSpeed-0.1, balloonSpeed+0.1)(randomGen)); 
 		// Mete el globo en el juego
-		AddObject(new Balloon(this,Rectangle(Point2D<float>(posX,WINDOW_HEIGHT),BALLOON_WIDTH,BALLOON_HEIGHT), velY,color));
+		addObject(new Balloon(this,Rectangle(Point2D<float>(posX,WINDOW_HEIGHT),BALLOON_WIDTH,BALLOON_HEIGHT), velY,color));
 	}
 }
 void
@@ -190,7 +190,7 @@ PlayState::handleEvents()
 	}
 }
 void
-PlayState::AddObject(SceneObject* obj)
+PlayState::addObject(SceneObject* obj)
 {
 	objects.push_back(obj);
 }
@@ -204,7 +204,7 @@ PlayState::spawnButterflies()
 		Vector2D<float> vel(uniform_real_distribution<float>(-0.03,0.03)(randomGen),uniform_real_distribution<float>(-0.03, 0.03)(randomGen));
 		int type = uniform_int_distribution<int>(0, 4)(randomGen);
 		// Añade la mariposa
-		AddObject(new Butterfly(this, Rectangle(pos, BUTTERFLY_WIDTH, BUTTERFLY_HEIGHT), vel, type));
+		addObject(new Butterfly(this, Rectangle(pos, BUTTERFLY_WIDTH, BUTTERFLY_HEIGHT), vel, type));
 	}
 }
 int
@@ -247,7 +247,7 @@ PlayState::nextLevel()
 	// Añade nuevos objetos
 	spawnButterflies();
 	bow = new Bow(this, Rectangle(Point2D<float>(WINDOW_WIDTH / 15, WINDOW_HEIGHT / 2), BOW_WIDTH, BOW_HEIGHT), maxArrows);
-	AddObject(bow); // Lo añade a la lista de objetos
+	addObject(bow); // Lo añade a la lista de objetos
 	return true;
 }
 void

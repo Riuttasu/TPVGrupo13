@@ -3,7 +3,7 @@
 #include <list>
 #include <SDL3/SDL.h>
 // Declaraciones anticipadas
-class PlayState;
+class SDLApplication;
 class GameObject;
 class EventHandler;
 // Clase principal
@@ -11,7 +11,7 @@ class GameState
 {
 protected:
 	// Puntero al juego
-	PlayState* game;
+	SDLApplication* game;
 	// Lista de objetos del juego
 	std::list<GameObject*> gameObjects;
 	// Lista de manejadores de eventos del juego
@@ -25,7 +25,7 @@ public:
 	virtual void addObject(); 
 	virtual void addEventListener();
 	// Getter
-	PlayState* getGame() const { return game; }
+	SDLApplication* getGame() const { return game; }
 	// Otros Metodos
 	virtual void render() const;
 	virtual void update(float delta) = 0;
