@@ -28,9 +28,6 @@ public:
 	static constexpr int FRAME_RATE = 30;
 	// Periodo entre actualizaciones en milisegundos
 	static constexpr int FRAME_PERIOD = 1000 / FRAME_RATE;
-	// Tamaño real de la ventana
-	static constexpr int WINDOW_WIDTH = 800;
-	static constexpr int WINDOW_HEIGHT = 600;
 	// Tamaño de objetos
 	static constexpr int ARROW_WIDTH = 45, ARROW_HEIGHT = 22;
 	static constexpr int BOW_WIDTH = 50, BOW_HEIGHT = 50;
@@ -61,7 +58,6 @@ private:
 	GameObject* infobar = nullptr;
 	std::list<SceneObject*> objects; // Lista polimorfica de objetos
 	// Variables cambiadas por archivo
-	SDL_Color bgColor = SDL_Color(0, 0, 0, 1); // Color del fondo de la ventana
 	int maxArrows = 5; // Numero maximo de flechas
 	int balloonDelay = 1000; // Tiempo entre globos
 	int balloonPoints = 10; // Numero de puntos por globo

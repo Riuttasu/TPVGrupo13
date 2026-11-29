@@ -1,10 +1,10 @@
 #include "InfoBar.h"
 
-InfoBar::InfoBar(PlayState* g, TTF_Font* f) : GameObject(g), engine(e), font (f)
+InfoBar::InfoBar(PlayState* g, TTF_Font* f) : GameObject(g), font (f)
 { 
 	arrows = Rectangle(Point2D<float>(game->WINDOW_WIDTH / 15,game->WINDOW_HEIGHT/30), 
 		game->ARROW_WIDTH, game->ARROW_HEIGHT/2);
-	text = TTF_CreateText(SDLApplication::getEngine(), font, "0", 0);
+	text = TTF_CreateText(g->getGame()->getEngine(), font, "0", 0);
 }
 InfoBar::~InfoBar()
 {
@@ -13,7 +13,7 @@ InfoBar::~InfoBar()
 void InfoBar::render() const 
 {
 	// Flechas
-	Texture* arrowTexture = game->getTexture(PlayState::TextureName::ARROW);
+	Texture* arrowTexture = game->getGame()->getTexture(SDLApplication::TextureName::ARROW);
 	if (arrowTexture)
 	{
 		for (int i = 0;i < game->getArrows();++i)
