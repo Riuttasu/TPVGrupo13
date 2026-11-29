@@ -122,11 +122,11 @@
     <ClInclude Include="Balloon.h" />
     <ClInclude Include="Bow.h" />
     <ClInclude Include="Butterfly.h" />
-    <ClInclude Include="game.h" />
     <ClInclude Include="GameErrors.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="InfoBar.h" />
     <ClInclude Include="MobileObject.h" />
+    <ClInclude Include="PlayState.h" />
     <ClInclude Include="rectangle.h" />
     <ClInclude Include="SceneObject.h" />
     <ClInclude Include="texture.h" />
