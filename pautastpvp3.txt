@@ -26,3 +26,5 @@ Para eliminar el objeto de ambas listas a la vez -> dos formas
 2. convertir sceneobject en nodo de una lista enlazada, a ruben no se si le gusta
 // DEfensa
 Defensa parcial gamestate y cosos 
+Maquina de estados, que se inicie la aplicación con el menú principal, que puedas darle pause, que empiece la partida
+Para la entrega grande se deja el cargar y guardar y los rewards aleatorios
