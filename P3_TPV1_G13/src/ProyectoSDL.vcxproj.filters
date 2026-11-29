@@ -25,6 +25,12 @@
     <Filter Include="Archivos de encabezado\Objetos">
       <UniqueIdentifier>{059ef89a-312e-48d5-a730-7a27875240b4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Archivos de código fuente\Interfaz">
+      <UniqueIdentifier>{17f02a1f-b695-4a9f-9254-f20945b08d3c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Archivos de encabezado\Interfaz">
+      <UniqueIdentifier>{0f22ee3d-5316-4eb2-9535-cfd10675ac61}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -62,6 +68,24 @@
     </ClCompile>
     <ClCompile Include="Butterfly.cpp">
       <Filter>Archivos de código fuente\Objetos</Filter>
+    </ClCompile>
+    <ClCompile Include="EventHandler.cpp">
+      <Filter>Archivos de código fuente</Filter>
+    </ClCompile>
+    <ClCompile Include="fileDialog.cpp">
+      <Filter>Archivos de código fuente</Filter>
+    </ClCompile>
+    <ClCompile Include="GameState.cpp">
+      <Filter>Archivos de código fuente</Filter>
+    </ClCompile>
+    <ClCompile Include="gameStateMachine.cpp">
+      <Filter>Archivos de código fuente</Filter>
+    </ClCompile>
+    <ClCompile Include="Button.cpp">
+      <Filter>Archivos de código fuente\Interfaz</Filter>
+    </ClCompile>
+    <ClCompile Include="Label.cpp">
+      <Filter>Archivos de código fuente\Interfaz</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -103,6 +127,24 @@
     </ClInclude>
     <ClInclude Include="PlayState.h">
       <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="EventHandler.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="fileDialog.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="GameState.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="gameStateMachine.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="Button.h">
+      <Filter>Archivos de encabezado\Interfaz</Filter>
+    </ClInclude>
+    <ClInclude Include="Label.h">
+      <Filter>Archivos de encabezado\Interfaz</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

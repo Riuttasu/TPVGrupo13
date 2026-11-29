@@ -1,6 +1,7 @@
 #pragma once
 // Includes
 #include <list>
+#include <SDL3/SDL.h>
 // Declaraciones anticipadas
 class PlayState;
 class GameObject;
@@ -18,7 +19,8 @@ protected:
 public:
 	// Creaccion y destruccion
 	GameState(); 
-	virtual ~GameState(); 
+	virtual ~GameState() = default;
+	virtual void onEnter() = 0; // Al cargar el estado
 	// Adicion de objetos y eventos
 	virtual void addObject(); 
 	virtual void addEventListener();
@@ -26,7 +28,7 @@ public:
 	PlayState* getGame() const { return game; }
 	// Otros Metodos
 	virtual void render() const;
-	virtual void update();
+	virtual void update(float delta) = 0;
 	virtual void handleEvent();
 };
 class MainMenuState : public GameState

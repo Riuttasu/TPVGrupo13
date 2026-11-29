@@ -1,7 +1,8 @@
 #pragma once
+#include <SDL3/SDL.h>
 class EventHandler
 {
 public:
-	//void HandleEvent(const SDL_Event&);
+	virtual void HandleEvent(const SDL_Event& event) = 0;
 };
 
