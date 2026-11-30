@@ -19,45 +19,24 @@ using namespace std;
 constexpr const char* LEVEL_ROOT = "../assets/levels/";
 constexpr const char* SAVE_ROOT = "../assets/";
 
-// generador de números aleatorios
-
-PlayState::PlayState()
-	: exit(false),  points(0), level(1), randomGen(random_device{}())
+PlayState::PlayState(SDLApplication* g)
+	: GameState(g),  points(0), level(1), randomGen(random_device{}())
 {
 	// Lee archivo para inicializar valores de archivo si existe el nivel 1
 	loadLevel(level);
-	
 	// creacion de los objetos del juego
-	bow = new Bow(this, Rectangle(Point2D<float>(WINDOW_WIDTH / 15, WINDOW_HEIGHT / 2), BOW_WIDTH, BOW_HEIGHT), maxArrows);
+	bow = new Bow(this, Rectangle(Point2D<float>(game->WINDOW_WIDTH / 15, game->WINDOW_HEIGHT / 2), BOW_WIDTH, BOW_HEIGHT), maxArrows);
 	addObject(bow); // Lo añade a la lista de objetos
 	spawnButterflies();
-	infobar = new InfoBar(this,engine,font); // Infobar es un gameobject va externo a la lista
+	infobar = new InfoBar(this); GameState::addObject(infobar);
 }
 
 PlayState::~PlayState()
 {
-	//  liberar la memoria reservada por la clase
-	TTF_CloseFont(font);
-	TTF_DestroyRendererTextEngine(engine);
-	TTF_Quit();
-	for (auto& texture : textures) {
-		delete texture;
-	}
-	SDL_DestroyRenderer(renderer);
-	SDL_DestroyWindow(window);
-	delete infobar;
-	for (SceneObject* g : objects) { delete g; g = nullptr; }
+	
 }
-
-void
-PlayState::render() const
+void PlayState::onEnter()
 {
-	SDL_RenderClear(renderer);
-	// Delegacion de render a objetos
-	infobar->render();
-	for (SceneObject* o : objects) o->render();
-	//
-	SDL_RenderPresent(renderer);
 }
 
 void
@@ -70,8 +49,9 @@ PlayState::update(float delta)
 	// Iterador para ir borrando los objetos si devuelven false
 	for (auto it = objects.begin(); it != objects.end();) {
 		if (!(*it)->update(delta)) {
-			delete* it; // Destrucción del objeto
-			it = objects.erase(it); // Se le quita de la lista
+			auto newIt = next(it); // Guarda el proximo iterador ya que en una lista no se mueven los elems 
+			removeObject(*it); // Se borra el elemento de la lista 
+			it = newIt; 
 		}
 		else ++it; // Si no se tiene que borrar se avanza
 	}
@@ -86,58 +66,27 @@ PlayState::addBalloonLogic(float delta)
 	if (timeLastBalloon >= balloonDelay) {
 		timeLastBalloon = 0; // Reinicia el timer
 		// Variables random del globo a spawnear
-		int posX = uniform_int_distribution<int>(WINDOW_WIDTH / 3, WINDOW_WIDTH - 100)(randomGen); // posicion aleatoria entre 1/3 y el fin (con margen)
+		int posX = uniform_int_distribution<int>(game->WINDOW_WIDTH / 3, game->WINDOW_WIDTH - 100)(randomGen); // posicion aleatoria entre 1/3 y el fin (con margen)
 		int color = uniform_int_distribution<int>(0, 6)(randomGen); // color aleatorio entre 0 y 6
 		Vector2D<float> velY(0, -uniform_real_distribution<float>(balloonSpeed-0.1, balloonSpeed+0.1)(randomGen)); 
 		// Mete el globo en el juego
-		addObject(new Balloon(this,Rectangle(Point2D<float>(posX,WINDOW_HEIGHT),BALLOON_WIDTH,BALLOON_HEIGHT), velY,color));
-	}
-}
-void
-PlayState::run()
-{
-	// bucle principal
-	while (!exit) {
-		startTime = SDL_GetTicks();
-		// Manejo de eventos
-		handleEvents();
-		// Update con el tiempo por frame que se busca
-		update(FRAME_PERIOD);
-		// Render
-		render();
-		// Se calcula el tiempo del frame desde el start y si se ha llegado al frame period que queriamos
-		frameTime = SDL_GetTicks() - startTime;
-		if (frameTime < FRAME_PERIOD){
-			// Si no hace delay por lo que quede para el frame period
-			SDL_Delay(FRAME_PERIOD - frameTime);
-		}
+		addObject(new Balloon(this,Rectangle(Point2D<float>(posX,game->WINDOW_HEIGHT),BALLOON_WIDTH,BALLOON_HEIGHT), velY,color));
 	}
 }
 
 void
-PlayState::handleEvents()
-{
-	SDL_Event event; // evento
-	while (SDL_PollEvent(&event)) {
-		// quit lo maneja el juego
-		if (event.type == SDL_EVENT_QUIT)
-		{
-			exit = true;
-			break;
-		}
-		// Guardado y cargado de partida
-		if (event.type == SDL_EVENT_KEY_DOWN && (event.key.mod & SDL_KMOD_CTRL)) {
-			if (event.key.key == SDLK_S) saveGame();
-			else if (event.key.key == SDLK_O) loadGame();
-		}
-		// Delegacion de eventos a objetos
-		if(bow) bow->handleEvent(event);
-	}
-}
-void
 PlayState::addObject(SceneObject* obj)
 {
 	objects.push_back(obj);
+	obj->setIterator(prev(objects.end()));
+	GameState::addObject(obj);
+}
+void 
+PlayState::removeObject(SceneObject* obj)
+{
+	objects.erase(obj->getIterator());
+	gameObjects.remove(obj);
+	delete obj;
 }
 void
 PlayState::spawnButterflies()
@@ -145,7 +94,7 @@ PlayState::spawnButterflies()
 	for (int i = 0;i < butterflies;++i)
 	{ 
 		// Randoms
-		Point2D<float> pos(uniform_real_distribution<float>(WINDOW_WIDTH/5, WINDOW_WIDTH-BUTTERFLY_WIDTH)(randomGen), uniform_real_distribution<float>(BUTTERFLY_HEIGHT, WINDOW_HEIGHT-BUTTERFLY_HEIGHT)(randomGen));
+		Point2D<float> pos(uniform_real_distribution<float>(game->WINDOW_WIDTH/5, game->WINDOW_WIDTH-BUTTERFLY_WIDTH)(randomGen), uniform_real_distribution<float>(BUTTERFLY_HEIGHT, game->WINDOW_HEIGHT-BUTTERFLY_HEIGHT)(randomGen));
 		Vector2D<float> vel(uniform_real_distribution<float>(-0.03,0.03)(randomGen),uniform_real_distribution<float>(-0.03, 0.03)(randomGen));
 		int type = uniform_int_distribution<int>(0, 4)(randomGen);
 		// Añade la mariposa
@@ -156,7 +105,7 @@ int
 PlayState::getArrows() const
 {
 	if (bow) return bow->GetArrowNum();
-	else return -1;
+	else throw GameError("No hay arco del que sacar flechas");
 }
 void
 PlayState::addPoints(int delta)
@@ -175,23 +124,29 @@ PlayState::checkCollision(const Rectangle& rect,int combo = 0)
 	}
 	return false; // si no hay colisiones
 }
+void
+PlayState::handleEvent(const SDL_Event& event)
+{
+	if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE) game->pushState(new PauseState(game));
+	else GameState::handleEvent(event);
+}
 bool
 PlayState::nextLevel()
 {
 	if (!ifstream(string(LEVEL_ROOT) + to_string(level + 1) + ".txt"s)) return false; // No existe el siguiente nivel
 	// Limpieza de objetos antiguos
-	for (SceneObject* o : objects) delete o;
-	objects.clear();
+	while (!objects.empty()) {
+		SceneObject* o = objects.front();
+		removeObject(o);
+	}
 	// Carga el nivel
 	++level;
 	loadLevel(level);
 	// Cambia variables a valor inicial
 	points = 0;
-	if(!SDL_SetRenderDrawColor(renderer, bgColor.r, bgColor.g, bgColor.b, 1))
-	throw SDLError("Renderer");
 	// Añade nuevos objetos
 	spawnButterflies();
-	bow = new Bow(this, Rectangle(Point2D<float>(WINDOW_WIDTH / 15, WINDOW_HEIGHT / 2), BOW_WIDTH, BOW_HEIGHT), maxArrows);
+	bow = new Bow(this, Rectangle(Point2D<float>(game->WINDOW_WIDTH / 15, game->WINDOW_HEIGHT / 2), BOW_WIDTH, BOW_HEIGHT), maxArrows);
 	addObject(bow); // Lo añade a la lista de objetos
 	return true;
 }
@@ -207,6 +162,8 @@ PlayState::loadLevel(int levelNum)
 	//Lectura de archivo
 	string line = "";
 	int linenum = 1;
+	// Variable fondo
+	SDL_Color bgColor;
 	// Lee linea por linea hasta quedarse sin archivo
 	while (getline(level,line))
 	{
@@ -228,7 +185,9 @@ PlayState::loadLevel(int levelNum)
 			int r = -1, g = -1, b = -1;
 			streamline >> r >> g >> b;
 			if (r < 0 || g < 0 || b < 0 || r > 255 || g > 255 || b > 255) throw FileFormatError("Color de fondo fuera de rango", linenum,filename);
-			else bgColor = SDL_Color(r, g, b, 1);
+			else {
+				bgColor = SDL_Color(r, g, b, 1); game->setBackgroundColor(bgColor);
+			}
 		}
 		else if (word == "balpoints") {
 			streamline >> balloonPoints;
@@ -250,7 +209,7 @@ PlayState::loadLevel(int levelNum)
 		if (in.fail()) throw FileFormatError("Mal formato de archivo, conversion fallida", linenum,filename);
 		linenum++;
 	}
-	cout << "Nivel " << levelNum << " cargado, objetivo: " << goal << endl;
+	std::cout << "Nivel " << levelNum << " cargado, objetivo: " << goal << endl;
 }
 void
 PlayState::saveGame() const

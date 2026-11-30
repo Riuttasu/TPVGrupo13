@@ -1,18 +1,29 @@
 #pragma once
 // Includes
 #include <functional>
+#include <vector>
 #include "Label.h"
 #include "EventHandler.h"
+#include "rectangle.h"
+// Alias
+using Callback = std::function<void()>;
 // Clase principal
 class Button : public Label, public EventHandler
 {
 private:
-	Callback func;
+	std::vector<Callback> funcs;
+	SDL_FRect boundingBox;
+	bool hover;
+	void emit();
 public:
 	// Construccion y destruccion
-	Button(Point2D<float> pos, Callback func);
+	Button(GameState* g, Rectangle pos, std::string txt,Callback func);
 	~Button();
+	// Otros metodos
+	void connect(Callback func); // Anadir otra funcion al boton
+	bool update(float delta) override;
+	void render() const override;
+	void handleEvent(const SDL_Event& event) override;
+
 };
-// Alias
-using Callback = std::function<void()>;
 

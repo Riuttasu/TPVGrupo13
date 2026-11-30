@@ -2,13 +2,13 @@
 
 // constructor de la mariposa
 Butterfly::Butterfly(PlayState* g, Rectangle b, Vector2D<float> velY, int type)
-	: MobileObject(g, b, g->getTexture(PlayState::TextureName::BUTTERFLY), velY), type(type)
+	: MobileObject(g, b, g->getGame()->getTexture(SDLApplication::TextureName::BUTTERFLY), velY), type(type)
 {
 	this->type = type % 4; // por si se introduce un tipo fuera de rango
 	pointsHit = -5; // Resta puntos cuando le disparan
 }
 Butterfly::Butterfly(PlayState* g, std::istream& in)
-	: MobileObject(g,in, g->getTexture(PlayState::TextureName::BUTTERFLY))
+	: MobileObject(g,in, g->getGame()->getTexture(SDLApplication::TextureName::BUTTERFLY))
 {
 	int c, a, t; bool s;
 	if (!(in >> c >> s >> a >> t)) throw "Error al leer parámetros";
@@ -45,7 +45,7 @@ bool Butterfly::update(float delta) {
 		randomTimer += delta;
 		if (randomTimer >= 5000) { // cada 5s
 			randomTimer = 0;
-			if (game->randomInt(0, 100) < 40) { // 40% de probabilidad cada 5s
+			if (getState()->randomInt(0, 100) < 40) { // 40% de probabilidad cada 5s
 				this->speed = Vector2D<float>(speed.getX(), -speed.getY());
 			}
 		}
@@ -54,7 +54,7 @@ bool Butterfly::update(float delta) {
 		this->speed = Vector2D<float>(0, 0.2f); // se asegura que la mariposa caiga hacia abajo
 		MobileObject::update(delta); // movimiento
 		// si la mariposa se sale de la pantalla
-		if (body.getTopLeftCorner().getY() > game->WINDOW_HEIGHT) {
+		if (body.getTopLeftCorner().getY() > game->getGame()->WINDOW_HEIGHT) {
 			return false; // la mariposa ha salido de la pantalla
 		}
 	}
@@ -63,11 +63,11 @@ bool Butterfly::update(float delta) {
 
 void Butterfly::clamp() {
 	// vertical 
-	if (body.getTopLeftCorner().getY() < 0 || body.getTopLeftCorner().getY() + body.getHeight() > game->WINDOW_HEIGHT) {
+	if (body.getTopLeftCorner().getY() < 0 || body.getTopLeftCorner().getY() + body.getHeight() > game->getGame()->WINDOW_HEIGHT) {
 		this->speed = Vector2D<float>(speed.getX(), -speed.getY());
 	}
 	// horizontal
-	if (body.getTopLeftCorner().getX() < 150 || body.getTopLeftCorner().getX() + body.getWidth() > game->WINDOW_WIDTH) {
+	if (body.getTopLeftCorner().getX() < 150 || body.getTopLeftCorner().getX() + body.getWidth() > game->getGame()->WINDOW_WIDTH) {
 		this->speed = Vector2D<float>(-speed.getX(), speed.getY());
 	}
 }

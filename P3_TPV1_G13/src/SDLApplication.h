@@ -13,6 +13,10 @@ constexpr const char* IMAGE_ROOT = "../assets/images/";
 class SDLApplication : private GameStateMachine
 {
 public:
+	// Número de actualizaciones por segundo
+	static constexpr int FRAME_RATE = 30;
+	// Periodo entre actualizaciones en milisegundos
+	static constexpr int FRAME_PERIOD = 1000 / FRAME_RATE;
 	// Tamaño real de la ventana
 	static constexpr int WINDOW_WIDTH = 800;
 	static constexpr int WINDOW_HEIGHT = 600;
@@ -33,14 +37,26 @@ private:
 	TTF_TextEngine* engine;
 	// Color fondo
 	SDL_Color bgColor = SDL_Color(0, 0, 0, 1); // Color del fondo de la ventana
+	// Manejo de tiempo
+	uint64_t startTime, frameTime = 0;
+	// bandera rompe el bucle
+	bool exit = false;
 public:
+	using GameStateMachine::pushState;
+	using GameStateMachine::replaceState;
+	using GameStateMachine::popState;
 	// Constructora y destructora
 	SDLApplication();
 	~SDLApplication();
 	// Obtiene una textura por su nombre
 	Texture* getTexture(TextureName name) const;
 	// Getters
+	SDL_Window* getWindow() const { return window; }
+	SDL_Renderer* getRenderer() const { return renderer; }
 	TTF_TextEngine* getEngine() const { return engine; }
+	TTF_Font* getFont() const { return font; }
+	// Setters
+	void setBackgroundColor(SDL_Color color); // Cambia el fondo de la ventana
 	// Ejecuta el bucle principal del juego
 	void run();
 };

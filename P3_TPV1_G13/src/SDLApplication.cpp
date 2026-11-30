@@ -1,4 +1,5 @@
 #include "SDLApplication.h"
+#include "GameState.h"
 // Estructura para especificar las texturas que hay que
 // cargar y el tamaño de su matriz de frames
 struct TextureSpec
@@ -15,7 +16,7 @@ constexpr array<TextureSpec, SDLApplication::NUM_TEXTURES> textureList{
 	TextureSpec{"butterfly.png", 4, 10}
 };
 
-SDLApplication::SDLApplication()
+SDLApplication::SDLApplication() : startTime(0)
 {
 	// Carga SDL y crea la ventana con su renderizador
 	if (!SDL_Init(SDL_INIT_VIDEO))
@@ -55,4 +56,50 @@ SDLApplication::SDLApplication()
 		}
 		throw; // relanza la excepción
 	}
+}
+SDLApplication::~SDLApplication()
+{
+	// Cosas SDL
+	TTF_CloseFont(font); // Quita la fuente
+	TTF_DestroyRendererTextEngine(engine); // Quita el motor
+	TTF_Quit(); // Quita TTF
+	SDL_DestroyRenderer(renderer); // Destruye el renderer
+	SDL_DestroyWindow(window); // Destruye la ventana
+	// Texturas
+	for (auto& texture : textures) {
+		delete texture;
+	}
+}
+void SDLApplication::run()
+{
+	pushState(new MainMenuState(this));
+	// bucle principal
+	while (!exit && !empty()) {
+		startTime = SDL_GetTicks();
+		// Manejo de eventos
+		SDL_Event event;
+		if (SDL_PollEvent(&event)) {
+			if (event.type == SDL_EVENT_QUIT) { exit = true; break; }
+			else handleEvent(event);
+		}
+		// Update con el tiempo por frame que se busca
+		update(FRAME_PERIOD);
+		// Render
+		SDL_SetRenderDrawColor(renderer, bgColor.r, bgColor.g, bgColor.b, 255);
+		SDL_RenderClear(renderer);
+		render();
+		SDL_RenderPresent(renderer);
+		// Se calcula el tiempo del frame desde el start y si se ha llegado al frame period que queriamos
+		frameTime = SDL_GetTicks() - startTime;
+		if (frameTime < FRAME_PERIOD) {
+			// Si no hace delay por lo que quede para el frame period
+			SDL_Delay(FRAME_PERIOD - frameTime);
+		}
+	}
+}
+void SDLApplication::setBackgroundColor(SDL_Color color)
+{
+	bgColor = color;
+	if (!SDL_SetRenderDrawColor(renderer, bgColor.r, bgColor.g, bgColor.b, 1))
+		throw SDLError("Renderer");
 }

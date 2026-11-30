@@ -1,6 +1,8 @@
 #pragma once
 #ifndef BALLOON_H
 #define BALOOON_H
+#include "SDLApplication.h"
+#include "PlayState.h"
 #include "MobileObject.h"
 #include "vector2D.h"
 #include "rectangle.h"

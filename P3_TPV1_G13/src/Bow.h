@@ -1,12 +1,13 @@
 #pragma once
 #ifndef BOW_H
+#include "SDLApplication.h"
 #include "PlayState.h"
 #include "SceneObject.h"
 #include "rectangle.h"
 #include <SDL3/SDL.h>
 // Declaraciones anticipadas
 class PlayState;
-class Bow : public SceneObject
+class Bow : public SceneObject, public EventHandler
 {
 private:
 	float vel = 1; // Velocidad de movimiento
@@ -14,15 +15,16 @@ private:
 	int numArrows = 5; // Numero de flechas
 	bool strung = false; // Si esta armado o no
 public:
-	// Constructora
+	// Constructora y destructora
 	Bow(PlayState* game, Rectangle b, int a);
 	Bow(PlayState* g, std::istream& in);
+	~Bow();
 	// Getters
 	int GetArrowNum() const { return numArrows; };
 	// Setters
 	void SetArrowNum(int n) { numArrows = n; };
 	// Logica
-	void handleEvent(const SDL_Event& event);
+	void handleEvent(const SDL_Event& event) override;
 	bool update(float delta) override;
 	void render() const override;
 	// Disparo

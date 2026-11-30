@@ -2,6 +2,8 @@
 // Includes
 #include <list>
 #include <SDL3/SDL.h>
+#include "EventHandler.h"
+#include "GameObject.h"
 // Declaraciones anticipadas
 class SDLApplication;
 class GameObject;
@@ -16,30 +18,46 @@ protected:
 	std::list<GameObject*> gameObjects;
 	// Lista de manejadores de eventos del juego
 	std::list<EventHandler*> eventHandlers;
+	virtual void onEnter() = 0; // Al cargar el estado
 public:
 	// Creaccion y destruccion
-	GameState(); 
-	virtual ~GameState() = default;
-	virtual void onEnter() = 0; // Al cargar el estado
+	GameState(SDLApplication* g); 
+	virtual ~GameState();
 	// Adicion de objetos y eventos
-	virtual void addObject(); 
-	virtual void addEventListener();
+	virtual void addObject(GameObject* obj); 
+	virtual void addEventListener(EventHandler* ev);
+	void removeEventListener(EventHandler* ev);
 	// Getter
 	SDLApplication* getGame() const { return game; }
 	// Otros Metodos
 	virtual void render() const;
-	virtual void update(float delta) = 0;
-	virtual void handleEvent();
+	virtual void update(float delta);
+	virtual void handleEvent(const SDL_Event& event);
 };
 class MainMenuState : public GameState
 {
-
+private:
+	void onEnter() override; // Al cargar el estado
+public:
+	// Constructora y destructora
+	MainMenuState(SDLApplication* g);
+	~MainMenuState();
 };
 class PauseState : public GameState
 {
-
+private:
+	void onEnter() override; // Al cargar el estado
+public:
+	// Constructora y destructora
+	PauseState(SDLApplication* g);
+	~PauseState();
 };
 class EndState : public GameState
 {
-
+private:
+	void onEnter() override; // Al cargar el estado
+public:
+	// Constructora y destructora
+	EndState(SDLApplication* g);
+	~EndState();
 };

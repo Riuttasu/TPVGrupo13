@@ -6,6 +6,7 @@
 
 #include <cstdlib>
 
+#include "SDLApplication.h"
 #include "PlayState.h"
 #include "gameState.h"
 

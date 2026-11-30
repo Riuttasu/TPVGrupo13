@@ -1,9 +1,10 @@
 #include "SceneObject.h"
-#include "GameErrors.h"
-SceneObject::SceneObject(PlayState* g, Rectangle b, Texture* t)
+#include "PlayState.h"
+#include "texture.h"
+SceneObject::SceneObject(GameState* g, Rectangle b, Texture* t)
 	: GameObject(g), body(b), texture(t)
 {}
-SceneObject::SceneObject(PlayState* g, std::istream& in, Texture* t)
+SceneObject::SceneObject(GameState* g, std::istream& in, Texture* t)
 	: GameObject(g), texture(t)
 {
 	float x, y; int h, w;
@@ -25,3 +26,4 @@ void SceneObject::Save(std::ostream& out) const
 {
 	out << body.getTopLeftCorner().getX() << " " << body.getTopLeftCorner().getY() << " " << body.getWidth() << " " << body.getHeight() << " ";
 }
+PlayState* SceneObject::getState() const { return static_cast<PlayState*>(game); }

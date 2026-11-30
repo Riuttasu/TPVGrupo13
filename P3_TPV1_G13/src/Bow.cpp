@@ -1,14 +1,20 @@
 #include "Bow.h"
 #include "Arrow.h"
 Bow::Bow(PlayState* g, Rectangle b, int a) :
-	SceneObject(g,b,g->getTexture(PlayState::TextureName::BOW)), numArrows(a)
-{}
+	SceneObject(g,b,g->getGame()->getTexture(SDLApplication::TextureName::BOW)), numArrows(a)
+{
+	game->addEventListener(this);
+}
 Bow::Bow(PlayState* g, std::istream& in)
-	: SceneObject(g,in, g->getTexture(PlayState::TextureName::BOW))
+	: SceneObject(g,in, g->getGame()->getTexture(SDLApplication::TextureName::BOW))
 {
 	float v; int n; bool s;
 	if (!(in >> v >> n >> s)) throw "Error al leer parámetros";
 	vel = v; numArrows = n; strung = s;
+}
+Bow::~Bow()
+{
+	game->removeEventListener(this);
 }
 void Bow::handleEvent(const SDL_Event& event)
 {
@@ -47,8 +53,8 @@ bool Bow::update(float delta)
 	if (body.getTopLeftCorner().getY() < 0)
 	body = Rectangle(Point2D<float>(body.getTopLeftCorner().getX(), 0), body.getWidth(), body.getHeight());
 	// Clamp inferior
-	else if (body.getTopLeftCorner().getY()+body.getHeight() > game->WINDOW_HEIGHT)
-	body = Rectangle(Point2D<float>(body.getTopLeftCorner().getX(), game->WINDOW_HEIGHT - body.getHeight()), body.getWidth(), body.getHeight());
+	else if (body.getTopLeftCorner().getY()+body.getHeight() > game->getGame()->WINDOW_HEIGHT)
+	body = Rectangle(Point2D<float>(body.getTopLeftCorner().getX(), game->getGame()->WINDOW_HEIGHT - body.getHeight()), body.getWidth(), body.getHeight());
 	// No se destruye en ningun caso durante el juego
 	return true;
 }
@@ -65,8 +71,8 @@ void Bow::Shoot()
 	if (game)
 	{
 		// TopleftCorner - parte width del arco para que salga desde el medio 
-		game->addObject(
-			new Arrow(game, Rectangle{ Point2D<float>{body.getTopLeftCorner() + Point2D<float>(0,body.getHeight() / 4)},PlayState::ARROW_WIDTH,PlayState::ARROW_HEIGHT })
+		getState()->addObject(
+			new Arrow(getState(), Rectangle{Point2D<float>{body.getTopLeftCorner() + Point2D<float>(0,body.getHeight() / 4)},PlayState::ARROW_WIDTH,PlayState::ARROW_HEIGHT})
 		);
 		// Desarma el arco
 		strung = false;

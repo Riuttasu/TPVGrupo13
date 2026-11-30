@@ -24,31 +24,20 @@ class InfoBar;
 class PlayState : public GameState
 {
 public:
-	// Número de actualizaciones por segundo
-	static constexpr int FRAME_RATE = 30;
-	// Periodo entre actualizaciones en milisegundos
-	static constexpr int FRAME_PERIOD = 1000 / FRAME_RATE;
-	// Tamaño de objetos
+	// Tamano de objetos
 	static constexpr int ARROW_WIDTH = 45, ARROW_HEIGHT = 22;
 	static constexpr int BOW_WIDTH = 50, BOW_HEIGHT = 50;
 	static constexpr int BALLOON_WIDTH = 60, BALLOON_HEIGHT = 90;
 	static constexpr int BUTTERFLY_WIDTH = 32, BUTTERFLY_HEIGHT = 32;
 	// ints aleatorios
 	int randomInt(int min, int max) { return std::uniform_int_distribution<int>(min, max)(randomGen); }
-	//
-
 private:
 	// Bucle principal
-	void render() const;
 	void update(float delta);
-	void handleEvents();
+	void onEnter() override;
 	int level;
 	// spawn de globos
 	void addBalloonLogic(float delta);
-	// bools que rompen bucle principal
-	bool exit; // Salida mediante cerrar ventana
-	// Manejo de tiempo
-	uint64_t startTime, frameTime = 0;
 	// Generador de aleatorios
 	std::mt19937_64 randomGen; 
 	// Puntos
@@ -65,17 +54,19 @@ private:
 	int butterflies = 0; // Numero mariposas 
 	int goal = 0; // Puntos a los que llegar
 public:
-	PlayState();
+	// Constructora y destructora
+	PlayState(SDLApplication* g);
 	~PlayState();
-
 	// Obtiene el numero de flechas
 	int getArrows() const;
 	// Añade puntos
 	void addPoints(int delta);
 	int getBalPoints() const { return balloonPoints; }
 	int getPoints() const { return points; }
-	// anade una flecha a la escena en la posicion dada como esquina superior izquierda
+	// anade un objeto
 	void addObject(SceneObject* obj);
+	// Destruye un objeto
+	void removeObject(SceneObject* obj);
 	void spawnButterflies(); // Spawnea el número de mariposas dadas por el nivel 
 	// Comprueba si hay algún objeto colocado en ese rectángulo
 	bool checkCollision(const Rectangle& rect, int combo) ;
@@ -85,6 +76,8 @@ public:
 	// Guardar y cargar partida
 	void saveGame() const; // Guardar partida
 	void loadGame(); // Cargar partida
+	// HandleEvent
+	void handleEvent(const SDL_Event& event) override;
 
 };
 

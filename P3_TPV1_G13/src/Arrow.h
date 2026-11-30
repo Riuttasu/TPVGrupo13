@@ -1,12 +1,14 @@
 #pragma once
 #ifndef ARROW_H
+#include "SDLApplication.h"
+#include "PlayState.h"
 #include "MobileObject.h"
 #include "Balloon.h"
 #include "Butterfly.h"
 #include "rectangle.h"
 #include "vector2D.h"
 // Declaraciones anticipadas
-class PlayState; 
+class PlayState; class SDLApplication;
 class Arrow : public MobileObject
 {
 private:

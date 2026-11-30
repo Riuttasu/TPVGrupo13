@@ -3,18 +3,18 @@
 
 // constructor del globo
 Balloon::Balloon(PlayState* g, Rectangle b, Vector2D<float> velY, int color)
-	: MobileObject(g,b,g->getTexture(PlayState::TextureName::BALLOON), velY), color(color)
+	: MobileObject(g,b,g->getGame()->getTexture(SDLApplication::TextureName::BALLOON), velY), color(color)
 {
 	this->color = color % 7; // por si se introduce un color fuera de rango
-	pointsHit = g->getBalPoints();
+	pointsHit = getState()->getBalPoints();
 }
-Balloon::Balloon(PlayState* g, std::istream& in) 
-	: MobileObject(g,in, g->getTexture(PlayState::TextureName::BALLOON))
+Balloon::Balloon(PlayState* g, std::istream& in)
+	: MobileObject(g,in, g->getGame()->getTexture(SDLApplication::TextureName::BALLOON))
 {
 	int c,a,t; bool e;
 	if (!(in >> c >> e >> a >> t)) throw "Error al leer parámetros";
 	color = c; exploded = e; animFrame = a; accumulatedTime = t;
-	pointsHit = g->getBalPoints();
+	pointsHit = getState()->getBalPoints();
 }
 // render del globo
 void Balloon::render() const{
