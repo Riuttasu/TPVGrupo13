@@ -28,7 +28,7 @@ PlayState::PlayState(SDLApplication* g)
 	bow = new Bow(this, Rectangle(Point2D<float>(SDLApplication::WINDOW_WIDTH / 15, SDLApplication::WINDOW_HEIGHT / 2), BOW_WIDTH, BOW_HEIGHT), maxArrows);
 	addSceneObject(bow); // Lo añade a la lista de objetos
 	spawnButterflies();
-	infobar = new InfoBar(this); GameState::addObject(infobar);
+	infobar = new InfoBar(this,this); GameState::addObject(infobar);
 }
 
 PlayState::~PlayState()

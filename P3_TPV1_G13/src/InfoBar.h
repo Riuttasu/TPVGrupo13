@@ -11,10 +11,11 @@ class GameState; class PlayState;
 class InfoBar : public GameObject
 {
 private:
+	PlayState* playState; // Puntero para conseguir informacion de playstate (flechas y puntos)
 	Rectangle arrows; // Rectangulo de la primera flecha
 	TTF_Text* text; // Texto para puntos
 public:
-	InfoBar(GameState* game);
+	InfoBar(GameState* game, PlayState* ps);
 	~InfoBar();
 	void render() const override;
 	bool update(float delta) override;

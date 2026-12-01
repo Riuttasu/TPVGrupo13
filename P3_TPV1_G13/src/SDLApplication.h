@@ -7,7 +7,7 @@
 #include "gameStateMachine.h"
 #include "texture.h"
 // Constantes
-constexpr const char* const WINDOW_TITLE = "Bow & Arrow 1.0";
+constexpr const char* const WINDOW_TITLE = "Bow & Arrow 3.0";
 constexpr const char* IMAGE_ROOT = "../assets/images/";
 // Clase principal
 class SDLApplication : private GameStateMachine
