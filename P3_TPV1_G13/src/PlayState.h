@@ -33,7 +33,7 @@ public:
 	int randomInt(int min, int max) { return std::uniform_int_distribution<int>(min, max)(randomGen); }
 private:
 	// Bucle principal
-	void update(float delta);
+	void update(float delta) override;
 	void onEnter() override;
 	int level;
 	// spawn de globos
@@ -63,8 +63,8 @@ public:
 	void addPoints(int delta);
 	int getBalPoints() const { return balloonPoints; }
 	int getPoints() const { return points; }
-	// anade un objeto
-	void addObject(SceneObject* obj);
+	// anade un objeto de escena
+	void addSceneObject(SceneObject* obj);
 	// Destruye un objeto
 	void removeObject(SceneObject* obj);
 	void spawnButterflies(); // Spawnea el número de mariposas dadas por el nivel 
@@ -78,7 +78,6 @@ public:
 	void loadGame(); // Cargar partida
 	// HandleEvent
 	void handleEvent(const SDL_Event& event) override;
-
 };
 
 

@@ -54,7 +54,7 @@ bool Butterfly::update(float delta) {
 		this->speed = Vector2D<float>(0, 0.2f); // se asegura que la mariposa caiga hacia abajo
 		MobileObject::update(delta); // movimiento
 		// si la mariposa se sale de la pantalla
-		if (body.getTopLeftCorner().getY() > game->getGame()->WINDOW_HEIGHT) {
+		if (body.getTopLeftCorner().getY() > SDLApplication::WINDOW_HEIGHT) {
 			return false; // la mariposa ha salido de la pantalla
 		}
 	}
@@ -63,11 +63,11 @@ bool Butterfly::update(float delta) {
 
 void Butterfly::clamp() {
 	// vertical 
-	if (body.getTopLeftCorner().getY() < 0 || body.getTopLeftCorner().getY() + body.getHeight() > game->getGame()->WINDOW_HEIGHT) {
+	if (body.getTopLeftCorner().getY() < 0 || body.getTopLeftCorner().getY() + body.getHeight() > SDLApplication::WINDOW_HEIGHT) {
 		this->speed = Vector2D<float>(speed.getX(), -speed.getY());
 	}
 	// horizontal
-	if (body.getTopLeftCorner().getX() < 150 || body.getTopLeftCorner().getX() + body.getWidth() > game->getGame()->WINDOW_WIDTH) {
+	if (body.getTopLeftCorner().getX() < 150 || body.getTopLeftCorner().getX() + body.getWidth() > SDLApplication::WINDOW_WIDTH) {
 		this->speed = Vector2D<float>(-speed.getX(), speed.getY());
 	}
 }

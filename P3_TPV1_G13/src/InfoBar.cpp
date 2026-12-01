@@ -3,7 +3,7 @@
 
 InfoBar::InfoBar(GameState* g) : GameObject(g)
 { 
-	arrows = Rectangle(Point2D<float>(game->getGame()->WINDOW_WIDTH / 15, game->getGame()->WINDOW_HEIGHT / 30),
+	arrows = Rectangle(Point2D<float>(SDLApplication::WINDOW_WIDTH / 15, SDLApplication::WINDOW_HEIGHT / 30),
 		45, 22);
 	text = TTF_CreateText(g->getGame()->getEngine(), g->getGame()->getFont(), "0", 0);
 }
@@ -27,7 +27,7 @@ void InfoBar::render() const
 		}
 	}
 	// Texto
-	TTF_DrawRendererText(text, game->getGame()->WINDOW_WIDTH - 40, 0);
+	TTF_DrawRendererText(text, SDLApplication::WINDOW_WIDTH - 40, 0);
 }
 bool InfoBar::update(float delta) { 
 	TTF_SetTextString(text, std::to_string(static_cast<PlayState*>(game)->getPoints()).c_str(), 0);

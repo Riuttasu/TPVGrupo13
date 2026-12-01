@@ -8,7 +8,7 @@
 
 #include "SDLApplication.h"
 #include "PlayState.h"
-#include "gameState.h"
+#include "GameState.h"
 
 FileDialog::FileDialog(GameState* game, std::string basePath)
   : GameObject(game)

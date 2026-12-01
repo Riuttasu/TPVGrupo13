@@ -53,8 +53,8 @@ bool Bow::update(float delta)
 	if (body.getTopLeftCorner().getY() < 0)
 	body = Rectangle(Point2D<float>(body.getTopLeftCorner().getX(), 0), body.getWidth(), body.getHeight());
 	// Clamp inferior
-	else if (body.getTopLeftCorner().getY()+body.getHeight() > game->getGame()->WINDOW_HEIGHT)
-	body = Rectangle(Point2D<float>(body.getTopLeftCorner().getX(), game->getGame()->WINDOW_HEIGHT - body.getHeight()), body.getWidth(), body.getHeight());
+	else if (body.getTopLeftCorner().getY()+body.getHeight() > SDLApplication::WINDOW_HEIGHT)
+	body = Rectangle(Point2D<float>(body.getTopLeftCorner().getX(), SDLApplication::WINDOW_HEIGHT - body.getHeight()), body.getWidth(), body.getHeight());
 	// No se destruye en ningun caso durante el juego
 	return true;
 }
@@ -71,7 +71,7 @@ void Bow::Shoot()
 	if (game)
 	{
 		// TopleftCorner - parte width del arco para que salga desde el medio 
-		getState()->addObject(
+		getState()->addSceneObject(
 			new Arrow(getState(), Rectangle{Point2D<float>{body.getTopLeftCorner() + Point2D<float>(0,body.getHeight() / 4)},PlayState::ARROW_WIDTH,PlayState::ARROW_HEIGHT})
 		);
 		// Desarma el arco

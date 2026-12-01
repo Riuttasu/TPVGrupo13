@@ -25,8 +25,8 @@ PlayState::PlayState(SDLApplication* g)
 	// Lee archivo para inicializar valores de archivo si existe el nivel 1
 	loadLevel(level);
 	// creacion de los objetos del juego
-	bow = new Bow(this, Rectangle(Point2D<float>(game->WINDOW_WIDTH / 15, game->WINDOW_HEIGHT / 2), BOW_WIDTH, BOW_HEIGHT), maxArrows);
-	addObject(bow); // Lo añade a la lista de objetos
+	bow = new Bow(this, Rectangle(Point2D<float>(SDLApplication::WINDOW_WIDTH / 15, SDLApplication::WINDOW_HEIGHT / 2), BOW_WIDTH, BOW_HEIGHT), maxArrows);
+	addSceneObject(bow); // Lo añade a la lista de objetos
 	spawnButterflies();
 	infobar = new InfoBar(this); GameState::addObject(infobar);
 }
@@ -66,16 +66,16 @@ PlayState::addBalloonLogic(float delta)
 	if (timeLastBalloon >= balloonDelay) {
 		timeLastBalloon = 0; // Reinicia el timer
 		// Variables random del globo a spawnear
-		int posX = uniform_int_distribution<int>(game->WINDOW_WIDTH / 3, game->WINDOW_WIDTH - 100)(randomGen); // posicion aleatoria entre 1/3 y el fin (con margen)
+		int posX = uniform_int_distribution<int>(SDLApplication::WINDOW_WIDTH / 3, SDLApplication::WINDOW_WIDTH - 100)(randomGen); // posicion aleatoria entre 1/3 y el fin (con margen)
 		int color = uniform_int_distribution<int>(0, 6)(randomGen); // color aleatorio entre 0 y 6
 		Vector2D<float> velY(0, -uniform_real_distribution<float>(balloonSpeed-0.1, balloonSpeed+0.1)(randomGen)); 
 		// Mete el globo en el juego
-		addObject(new Balloon(this,Rectangle(Point2D<float>(posX,game->WINDOW_HEIGHT),BALLOON_WIDTH,BALLOON_HEIGHT), velY,color));
+		addSceneObject(new Balloon(this,Rectangle(Point2D<float>(posX, SDLApplication::WINDOW_HEIGHT),BALLOON_WIDTH,BALLOON_HEIGHT), velY,color));
 	}
 }
 
 void
-PlayState::addObject(SceneObject* obj)
+PlayState::addSceneObject(SceneObject* obj)
 {
 	objects.push_back(obj);
 	obj->setIterator(prev(objects.end()));
@@ -94,11 +94,11 @@ PlayState::spawnButterflies()
 	for (int i = 0;i < butterflies;++i)
 	{ 
 		// Randoms
-		Point2D<float> pos(uniform_real_distribution<float>(game->WINDOW_WIDTH/5, game->WINDOW_WIDTH-BUTTERFLY_WIDTH)(randomGen), uniform_real_distribution<float>(BUTTERFLY_HEIGHT, game->WINDOW_HEIGHT-BUTTERFLY_HEIGHT)(randomGen));
+		Point2D<float> pos(uniform_real_distribution<float>(SDLApplication::WINDOW_WIDTH/5, SDLApplication::WINDOW_WIDTH-BUTTERFLY_WIDTH)(randomGen), uniform_real_distribution<float>(BUTTERFLY_HEIGHT, SDLApplication::WINDOW_HEIGHT-BUTTERFLY_HEIGHT)(randomGen));
 		Vector2D<float> vel(uniform_real_distribution<float>(-0.03,0.03)(randomGen),uniform_real_distribution<float>(-0.03, 0.03)(randomGen));
 		int type = uniform_int_distribution<int>(0, 4)(randomGen);
 		// Añade la mariposa
-		addObject(new Butterfly(this, Rectangle(pos, BUTTERFLY_WIDTH, BUTTERFLY_HEIGHT), vel, type));
+		addSceneObject(new Butterfly(this, Rectangle(pos, BUTTERFLY_WIDTH, BUTTERFLY_HEIGHT), vel, type));
 	}
 }
 int
@@ -146,8 +146,8 @@ PlayState::nextLevel()
 	points = 0;
 	// Añade nuevos objetos
 	spawnButterflies();
-	bow = new Bow(this, Rectangle(Point2D<float>(game->WINDOW_WIDTH / 15, game->WINDOW_HEIGHT / 2), BOW_WIDTH, BOW_HEIGHT), maxArrows);
-	addObject(bow); // Lo añade a la lista de objetos
+	bow = new Bow(this, Rectangle(Point2D<float>(SDLApplication::WINDOW_WIDTH / 15, SDLApplication::WINDOW_HEIGHT / 2), BOW_WIDTH, BOW_HEIGHT), maxArrows);
+	addSceneObject(bow); // Lo añade a la lista de objetos
 	return true;
 }
 void
