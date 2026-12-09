@@ -72,7 +72,7 @@ void Bow::Shoot()
 	{
 		// TopleftCorner - parte width del arco para que salga desde el medio 
 		getState()->addSceneObject(
-			new Arrow(getState(), Rectangle{Point2D<float>{body.getTopLeftCorner() + Point2D<float>(0,body.getHeight() / 4)},PlayState::ARROW_WIDTH,PlayState::ARROW_HEIGHT})
+			new Arrow(getState(), Rectangle{Point2D<float>{body.getTopLeftCorner() + Point2D<float>(0,body.getHeight() / 2)},PlayState::ARROW_WIDTH,PlayState::ARROW_HEIGHT})
 		);
 		// Desarma el arco
 		strung = false;

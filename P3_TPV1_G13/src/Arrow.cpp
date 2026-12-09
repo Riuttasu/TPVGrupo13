@@ -17,8 +17,12 @@ bool Arrow::update(float delta)
 	Rectangle tip = Rectangle(Point2D<float>(body.getTopLeftCorner().getX() + (body.getWidth() * 4/5), body.getTopLeftCorner().getY() + (body.getHeight() * 2/3)), body.getWidth()/5, body.getHeight()/3);
 	// comprueba si hay colisiones y aumenta el combo en el caso correcto
 	if(getState()->checkCollision(tip, combo)) ++combo;
-	// Si se sale por la izquierda de la pantalla devuelve true para que el game la destruya
-	return (body.getTopLeftCorner().getX() < SDLApplication::WINDOW_WIDTH);
+	// Si se sale por la izquierda de la pantalla devuelve false para que el game la destruya
+	if (body.getTopLeftCorner().getX() > SDLApplication::WINDOW_WIDTH) {
+		getState()->removeSceneObject(listIterator); // Se quita de la lista de sceneobjects
+		return false;
+	}
+	else return true;
 }
 void Arrow::Save(std::ostream& out) const
 {

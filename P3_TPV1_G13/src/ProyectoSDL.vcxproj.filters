@@ -69,9 +69,6 @@
     <ClCompile Include="Butterfly.cpp">
       <Filter>Archivos de código fuente\Objetos</Filter>
     </ClCompile>
-    <ClCompile Include="EventHandler.cpp">
-      <Filter>Archivos de código fuente</Filter>
-    </ClCompile>
     <ClCompile Include="fileDialog.cpp">
       <Filter>Archivos de código fuente</Filter>
     </ClCompile>

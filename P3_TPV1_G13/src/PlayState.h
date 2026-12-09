@@ -14,9 +14,8 @@
 // Declaraciones anticipadas
 class GameObject;
 class SceneObject;
+class fileDialog;
 class Bow;
-class Arrow;
-class Balloon;
 class InfoBar;
 /**
  * Clase principal del juego.
@@ -26,7 +25,7 @@ class PlayState : public GameState
 public:
 	// Tamano de objetos
 	static constexpr int ARROW_WIDTH = 45, ARROW_HEIGHT = 22;
-	static constexpr int BOW_WIDTH = 50, BOW_HEIGHT = 50;
+	static constexpr int BOW_WIDTH = 80, BOW_HEIGHT = 100;
 	static constexpr int BALLOON_WIDTH = 60, BALLOON_HEIGHT = 90;
 	static constexpr int BUTTERFLY_WIDTH = 32, BUTTERFLY_HEIGHT = 32;
 	// ints aleatorios
@@ -44,7 +43,8 @@ private:
 	int points = 0;
 	// Elementos del juego
 	Bow* bow = nullptr; // Arco
-	GameObject* infobar = nullptr;
+	InfoBar* infobar = nullptr; // InfoBar
+	fileDialog* fileDia = nullptr; 
 	std::list<SceneObject*> objects; // Lista polimorfica de objetos
 	// Variables cambiadas por archivo
 	int maxArrows = 5; // Numero maximo de flechas
@@ -66,7 +66,7 @@ public:
 	// anade un objeto de escena
 	void addSceneObject(SceneObject* obj);
 	// Destruye un objeto
-	void removeObject(SceneObject* obj);
+	void removeSceneObject(std::list<SceneObject*>::iterator it);
 	void spawnButterflies(); // Spawnea el número de mariposas dadas por el nivel 
 	// Comprueba si hay algún objeto colocado en ese rectángulo
 	bool checkCollision(const Rectangle& rect, int combo) ;

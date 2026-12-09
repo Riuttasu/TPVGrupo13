@@ -24,8 +24,14 @@ void GameState::removeEventListener(EventHandler* ev)
 }
 void GameState::update(float delta)
 {
-	for (GameObject* o : gameObjects)
-		o->update(delta);
+	for (auto it = gameObjects.begin(); it != gameObjects.end();)
+	{
+		if (!(*it)->update(delta)) {
+			delete* it;
+			gameObjects.erase(it);
+		}
+		else ++it;
+	}
 }
 void GameState::render() const {
 	for (GameObject* object : gameObjects)

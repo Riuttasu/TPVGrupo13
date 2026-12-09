@@ -33,7 +33,12 @@ bool Balloon::update(float delta){
 		if (accumulatedTime >= animationTime / 5) { 
 			accumulatedTime = 0; // se reinicia el contador
 			if (animFrame < 5) animFrame++; // si no se ha llegado al ultimo frame se avanza
-			else return false; // si se ha llegado al ultimo frame se destruye
+			// si se ha llegado al ultimo frame se destruye
+			else
+			{
+				getState()->removeSceneObject(listIterator); // Se quita de la lista de sceneobjects
+				return false;
+			} 
 		}
 	}
 	else {
@@ -41,6 +46,7 @@ bool Balloon::update(float delta){
 		MobileObject::update(delta);
 		// si el globo se sale de la pantalla
 		if (body.getTopLeftCorner().getY() + body.getHeight() < 0) {
+			getState()->removeSceneObject(listIterator); // Se quita de la lista de sceneobjects
 			return false; // el globo ha salido de la pantalla
 		}
 	}

@@ -109,7 +109,6 @@
     <ClCompile Include="Bow.cpp" />
     <ClCompile Include="Butterfly.cpp" />
     <ClCompile Include="Button.cpp" />
-    <ClCompile Include="EventHandler.cpp" />
     <ClCompile Include="fileDialog.cpp" />
     <ClCompile Include="GameState.cpp" />
     <ClCompile Include="gameStateMachine.cpp" />

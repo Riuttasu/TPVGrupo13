@@ -33,10 +33,11 @@ PlayState::PlayState(SDLApplication* g)
 
 PlayState::~PlayState()
 {
-	
+	for (auto it = objects.begin(); it != objects.end();++it) *it = nullptr;
 }
 void PlayState::onEnter()
 {
+
 }
 
 void
@@ -45,16 +46,7 @@ PlayState::update(float delta)
 	// Comprueba el objetivo
 	if (points >= goal) nextLevel();
 	// Delegacion de update a objetos
-	infobar->update(delta);
-	// Iterador para ir borrando los objetos si devuelven false
-	for (auto it = objects.begin(); it != objects.end();) {
-		if (!(*it)->update(delta)) {
-			auto newIt = next(it); // Guarda el proximo iterador ya que en una lista no se mueven los elems 
-			removeObject(*it); // Se borra el elemento de la lista 
-			it = newIt; 
-		}
-		else ++it; // Si no se tiene que borrar se avanza
-	}
+	GameState::update(delta);
 	// generacion de globos
 	addBalloonLogic(delta);
 }
@@ -82,11 +74,9 @@ PlayState::addSceneObject(SceneObject* obj)
 	GameState::addObject(obj);
 }
 void 
-PlayState::removeObject(SceneObject* obj)
+PlayState::removeSceneObject(list<SceneObject*>::iterator it)
 {
-	objects.erase(obj->getIterator());
-	gameObjects.remove(obj);
-	delete obj;
+	objects.erase(it);
 }
 void
 PlayState::spawnButterflies()
@@ -137,7 +127,9 @@ PlayState::nextLevel()
 	// Limpieza de objetos antiguos
 	while (!objects.empty()) {
 		SceneObject* o = objects.front();
-		removeObject(o);
+		removeSceneObject(o->getIterator());
+		gameObjects.remove(o);
+		delete o;
 	}
 	// Carga el nivel
 	++level;

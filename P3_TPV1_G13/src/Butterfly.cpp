@@ -55,6 +55,7 @@ bool Butterfly::update(float delta) {
 		MobileObject::update(delta); // movimiento
 		// si la mariposa se sale de la pantalla
 		if (body.getTopLeftCorner().getY() > SDLApplication::WINDOW_HEIGHT) {
+			getState()->removeSceneObject(listIterator); // Se quita de la lista de sceneobjects
 			return false; // la mariposa ha salido de la pantalla
 		}
 	}

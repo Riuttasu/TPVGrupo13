@@ -3,6 +3,7 @@
 #define GAMEOBJECT_H
 // Includes
 class GameState;
+class SceneObject;
 // Clase 
 class GameObject
 {
