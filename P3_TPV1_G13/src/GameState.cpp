@@ -45,6 +45,7 @@ void GameState::handleEvent(const SDL_Event& event) {
 	for (EventHandler* handler : eventHandlers)
 		handler->handleEvent(event);
 }
+
 // MainMenuState
 MainMenuState::MainMenuState(SDLApplication* g) : GameState(g)
 {
@@ -52,13 +53,23 @@ MainMenuState::MainMenuState(SDLApplication* g) : GameState(g)
 }
 MainMenuState::~MainMenuState() 
 {
-
+}
+void MainMenuState::render()const
+{
+	if (game) {
+		Texture* bgTexture = game->getTexture(SDLApplication::TextureName::MENU_BG);
+		if (bgTexture) {
+			bgTexture->render(); // se pinta el fondo, sin argumentos ocupa toda la pantalla
+		}
+	}
+	GameState::render(); // se pinta el resto de cosas
 }
 void MainMenuState::onEnter()
 {
 	addObject(new Button(this, Rectangle{ Point2D<float>(100,100),100,50 }, "Empezar", [this]() {
 		game->replaceState(new PlayState(game));}));
 }
+
 // PauseState
 PauseState::PauseState(SDLApplication* g) : GameState(g)
 {
@@ -68,11 +79,22 @@ PauseState::~PauseState()
 {
 
 }
+void PauseState::render()const
+{
+	if (game) {
+		Texture* bgTexture = game->getTexture(SDLApplication::TextureName::MENU_BG);
+		if (bgTexture) {
+			bgTexture->render(); // se pinta el fondo, sin argumentos ocupa toda la pantalla
+		}
+	}
+	GameState::render(); // se pinta el resto de cosas
+}
 void PauseState::onEnter()
 {
 	addObject(new Button(this, Rectangle{ Point2D<float>(100,100),100,50 }, "Volver", [this]() {
 		game->popState();}));
 }
+
 // EndState
 EndState::EndState(SDLApplication* g) : GameState(g)
 {
@@ -81,6 +103,16 @@ EndState::EndState(SDLApplication* g) : GameState(g)
 EndState::~EndState()
 {
 
+}
+void EndState::render()const
+{
+	if (game) {
+		Texture* bgTexture = game->getTexture(SDLApplication::TextureName::MENU_BG);
+		if (bgTexture) {
+			bgTexture->render(); // se pinta el fondo, sin argumentos ocupa toda la pantalla
+		}
+	}
+	GameState::render(); // se pinta el resto de cosas
 }
 void EndState::onEnter()
 {

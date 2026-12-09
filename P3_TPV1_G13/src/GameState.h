@@ -42,6 +42,7 @@ public:
 	// Constructora y destructora
 	MainMenuState(SDLApplication* g);
 	~MainMenuState();
+	void render() const override; // para poder poner el fondo
 };
 class PauseState : public GameState
 {
@@ -51,6 +52,7 @@ public:
 	// Constructora y destructora
 	PauseState(SDLApplication* g);
 	~PauseState();
+	void render() const override; // para poder poner el fondo
 };
 class EndState : public GameState
 {
@@ -60,4 +62,5 @@ public:
 	// Constructora y destructora
 	EndState(SDLApplication* g);
 	~EndState();
+	void render() const override; // para poder poner el fondo
 };

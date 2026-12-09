@@ -13,7 +13,8 @@ constexpr array<TextureSpec, SDLApplication::NUM_TEXTURES> textureList{
 	TextureSpec{"bow.png", 1, 2},
 	{"arrow.png"},
 	TextureSpec{"balloons.png", 7, 6},
-	TextureSpec{"butterfly.png", 4, 10}
+	TextureSpec{"butterfly.png", 4, 10},
+	{"menuBackground.png"}
 };
 
 SDLApplication::SDLApplication() : startTime(0)

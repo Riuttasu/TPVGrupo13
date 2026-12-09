@@ -26,6 +26,7 @@ public:
 		ARROW,
 		BALLOON,
 		BUTTERFLY,
+		MENU_BG,
 		NUM_TEXTURES
 	};
 private:
