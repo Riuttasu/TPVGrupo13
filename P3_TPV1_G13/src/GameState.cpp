@@ -66,8 +66,15 @@ void MainMenuState::render()const
 }
 void MainMenuState::onEnter()
 {
-	addObject(new Button(this, Rectangle{ Point2D<float>(100,100),100,50 }, "Empezar", [this]() {
-		game->replaceState(new PlayState(game));}));
+	addObject(new Button(this, Rectangle{ Point2D<float>(285,230),250,60 }, "Nueva partida", [this](){
+		game->replaceState(new PlayState(game));
+	}));
+	addObject(new Button(this, Rectangle{ Point2D<float>(285,300),250,60 }, "Cargar partida", [this](){
+		game->replaceState(new PlayState(game));
+	}));
+	addObject(new Button(this, Rectangle{ Point2D<float>(285,390),250,60 }, "Salir", [this]() {
+		game->replaceState(new PlayState(game));
+	}));
 }
 
 // PauseState
@@ -91,8 +98,18 @@ void PauseState::render()const
 }
 void PauseState::onEnter()
 {
-	addObject(new Button(this, Rectangle{ Point2D<float>(100,100),100,50 }, "Volver", [this]() {
-		game->popState();}));
+	addObject(new Button(this, Rectangle{ Point2D<float>(285,220),250,55 }, "Reanudar juego", [this]() {
+		game->popState();
+	}));
+	addObject(new Button(this, Rectangle{ Point2D<float>(285,285),250,55 }, "Guardar partida", [this]() {
+		game->popState();
+	}));
+	addObject(new Button(this, Rectangle{ Point2D<float>(285,350),250,55 }, "Cargar partida", [this]() {
+		game->popState();
+	}));
+	addObject(new Button(this, Rectangle{ Point2D<float>(285,425),250,55 }, "Volver al inicio", [this]() {
+		game->replaceState(new MainMenuState(game));
+	}));
 }
 
 // EndState
@@ -116,5 +133,13 @@ void EndState::render()const
 }
 void EndState::onEnter()
 {
-
+	// nivel alcanzado
+	// puntuacion
+	//botones
+	addObject(new Button(this, Rectangle{ Point2D<float>(285,360),250,55 }, "Volver al inicio", [this]() {
+		game->replaceState(new MainMenuState(game));
+	}));
+	addObject(new Button(this, Rectangle{ Point2D<float>(285,425),250,55 }, "Salir", [this]() {
+		game->replaceState(new MainMenuState(game)); // ToDo cambiar
+	}));
 }
