@@ -27,8 +27,12 @@ void GameState::update(float delta)
 	for (auto it = gameObjects.begin(); it != gameObjects.end();)
 	{
 		if (!(*it)->update(delta)) {
+			auto newIt = next(it); // Se guarda el siguiente iterador a este 
+			// El objeto ha muerto y nosotros lo hemos matado
 			delete* it;
 			gameObjects.erase(it);
+			// El iterador va al siguiente
+			it = newIt;
 		}
 		else ++it;
 	}

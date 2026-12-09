@@ -39,8 +39,8 @@ private:
 	void addBalloonLogic(float delta);
 	// Generador de aleatorios
 	std::mt19937_64 randomGen; 
-	// Puntos
-	int points = 0;
+	int points = 0; // Puntos
+	int arrowsOnScreen = 0; // Numero actual de flechas en pantalla
 	// Elementos del juego
 	Bow* bow = nullptr; // Arco
 	InfoBar* infobar = nullptr; // InfoBar

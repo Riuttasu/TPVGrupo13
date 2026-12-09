@@ -45,7 +45,7 @@ PlayState::update(float delta)
 {
 	// Comprueba el objetivo
 	if (points >= goal) nextLevel();
-	// Delegacion de update a objetos
+	// Gamestate delega el update a la lista de gameobjects
 	GameState::update(delta);
 	// generacion de globos
 	addBalloonLogic(delta);
