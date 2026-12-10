@@ -15,7 +15,7 @@ int main(int argc, char* argv[])
 		SDLApplication game;
 		game.run();
 	}
-	catch (const exception& e) {
+	catch (const GameError& e) {
 		cout << e.what() << endl; // Lo pone por consola
 		return -1;
 	}

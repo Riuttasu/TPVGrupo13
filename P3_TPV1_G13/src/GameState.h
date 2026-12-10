@@ -1,6 +1,7 @@
 #pragma once
 // Includes
 #include <list>
+#include <string>
 #include <SDL3/SDL.h>
 #include "EventHandler.h"
 #include "GameObject.h"
@@ -8,6 +9,10 @@
 class SDLApplication;
 class GameObject;
 class EventHandler;
+class PlayState;
+// Constantes
+static constexpr const char* LEVEL_ROOT = "../assets/levels/";
+static constexpr const char* SAVE_ROOT = "../assets/";
 // Clase principal
 class GameState
 {
@@ -19,6 +24,7 @@ protected:
 	// Lista de manejadores de eventos del juego
 	std::list<EventHandler*> eventHandlers;
 	virtual void onEnter() = 0; // Al cargar el estado
+	void loadFileGame(std::string file);
 public:
 	// Creaccion y destruccion
 	GameState(SDLApplication* g); 
@@ -47,12 +53,14 @@ public:
 class PauseState : public GameState
 {
 private:
+	PlayState* lastPlayState; // El playstate anterior para guardar
 	void onEnter() override; // Al cargar el estado
 public:
 	// Constructora y destructora
-	PauseState(SDLApplication* g);
+	PauseState(SDLApplication* g, PlayState* lastPlayState = nullptr);
 	~PauseState();
 	void render() const override; // para poder poner el fondo
+	void saveGame(std::string file);
 };
 class EndState : public GameState
 {

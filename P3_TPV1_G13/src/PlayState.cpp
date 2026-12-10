@@ -15,22 +15,23 @@ using namespace std;
 #include "InfoBar.h"
 #include "rectangle.h"
 #include "texture.h"
-// Constantes
-constexpr const char* LEVEL_ROOT = "../assets/levels/";
-constexpr const char* SAVE_ROOT = "../assets/";
 
 PlayState::PlayState(SDLApplication* g)
 	: GameState(g),  points(0), level(1), randomGen(random_device{}())
 {
 	// Lee archivo para inicializar valores de archivo si existe el nivel 1
-	loadLevel(level);
+	loadLevel(string(LEVEL_ROOT) + to_string(level) + ".txt"s);
 	// creacion de los objetos del juego
 	bow = new Bow(this, Rectangle(Point2D<float>(SDLApplication::WINDOW_WIDTH / 15, SDLApplication::WINDOW_HEIGHT / 2), BOW_WIDTH, BOW_HEIGHT), maxArrows);
 	addSceneObject(bow); // Lo añade a la lista de objetos
 	spawnButterflies();
 	infobar = new InfoBar(this,this); GameState::addObject(infobar);
 }
-
+PlayState::PlayState(SDLApplication* g, std::string file)
+	: GameState(g), points(0)
+{
+	loadGame(file);
+}
 PlayState::~PlayState()
 {
 	for (auto it = objects.begin(); it != objects.end();++it) *it = nullptr;
@@ -45,6 +46,8 @@ PlayState::update(float delta)
 {
 	// Comprueba el objetivo
 	if (points >= goal) nextLevel();
+	// Si se ha quedado sin flechas
+	else if (getArrows() == 0 && arrowsOnScreen == 0) game->replaceState(new EndState(game)); 
 	// Gamestate delega el update a la lista de gameobjects
 	GameState::update(delta);
 	// generacion de globos
@@ -72,6 +75,10 @@ PlayState::addSceneObject(SceneObject* obj)
 	objects.push_back(obj);
 	obj->setIterator(prev(objects.end()));
 	GameState::addObject(obj);
+}
+void 
+PlayState::addArrows(int delta) {
+	arrowsOnScreen += delta;
 }
 void 
 PlayState::removeSceneObject(list<SceneObject*>::iterator it)
@@ -117,7 +124,8 @@ PlayState::checkCollision(const Rectangle& rect,int combo = 0)
 void
 PlayState::handleEvent(const SDL_Event& event)
 {
-	if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE) game->pushState(new PauseState(game));
+	if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_0) points += 10;
+	if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE) game->pushState(new PauseState(game,this));
 	else GameState::handleEvent(event);
 }
 bool
@@ -133,9 +141,10 @@ PlayState::nextLevel()
 	}
 	// Carga el nivel
 	++level;
-	loadLevel(level);
+	loadLevel(string(LEVEL_ROOT) + to_string(level) + ".txt"s);
 	// Cambia variables a valor inicial
 	points = 0;
+	arrowsOnScreen = 0;
 	// Añade nuevos objetos
 	spawnButterflies();
 	bow = new Bow(this, Rectangle(Point2D<float>(SDLApplication::WINDOW_WIDTH / 15, SDLApplication::WINDOW_HEIGHT / 2), BOW_WIDTH, BOW_HEIGHT), maxArrows);
@@ -143,21 +152,20 @@ PlayState::nextLevel()
 	return true;
 }
 void
-PlayState::loadLevel(int levelNum)
+PlayState::loadLevel(string filename)
 {
-	// Busca un archivo con ese nombre en LEVEL_ROOT, si no hay tira exception
-	string filename = LEVEL_ROOT + to_string(levelNum) + ".txt";
-	ifstream level(filename);
-	if (!level) throw FileNotFoundError(filename);
+	// Busca un archivo con ese nombre, si no hay tira exception
+	ifstream loadedLevel(filename);
+	if (!loadedLevel) throw FileNotFoundError(filename);
 	// Abre la lectura de archivo
-	istream& in(level);
+	istream& in(loadedLevel);
 	//Lectura de archivo
 	string line = "";
 	int linenum = 1;
 	// Variable fondo
 	SDL_Color bgColor;
 	// Lee linea por linea hasta quedarse sin archivo
-	while (getline(level,line))
+	while (getline(loadedLevel,line))
 	{
 		// Si es un comentario nos dejamos de movidas, continue para no sumar la linea dos veces
 		if (line.empty() || line[0] == '#') { linenum++; continue; }
@@ -167,48 +175,49 @@ PlayState::loadLevel(int levelNum)
 		streamline >> word;
 		if (word == "arrows") {
 			streamline >> maxArrows;
-			if (maxArrows < 0) throw FileFormatError("Numero de flechas fuera de rango", linenum,filename);
+			if (maxArrows < 0) throw FileFormatError("Numero de flechas fuera de rango", linenum, filename);
 		}
 		else if (word == "baldelay") {
 			streamline >> balloonDelay;
-			if (balloonDelay < 0) throw FileFormatError("Delay de globos fuera de rango", linenum,filename);
+			if (balloonDelay < 0) throw FileFormatError("Delay de globos fuera de rango", linenum, filename);
 		}
 		else if (word == "bgcolor") {
 			int r = -1, g = -1, b = -1;
 			streamline >> r >> g >> b;
-			if (r < 0 || g < 0 || b < 0 || r > 255 || g > 255 || b > 255) throw FileFormatError("Color de fondo fuera de rango", linenum,filename);
+			if (r < 0 || g < 0 || b < 0 || r > 255 || g > 255 || b > 255) throw FileFormatError("Color de fondo fuera de rango", linenum, filename);
 			else {
 				bgColor = SDL_Color(r, g, b, 1); game->setBackgroundColor(bgColor);
 			}
 		}
 		else if (word == "balpoints") {
 			streamline >> balloonPoints;
-			if (balloonPoints < 0) throw FileFormatError("Numero de flechas fuera de rango", linenum,filename);
+			if (balloonPoints < 0) throw FileFormatError("Numero de flechas fuera de rango", linenum, filename);
 		}
 		else if (word == "balspeed") {
 			streamline >> balloonSpeed;
-			if (balloonSpeed < 0) throw FileFormatError("Velocidad de globos fuera de rango", linenum,filename);
+			if (balloonSpeed < 0) throw FileFormatError("Velocidad de globos fuera de rango", linenum, filename);
 		}
 		else if (word == "butterflies") {
 			streamline >> butterflies;
-			if (butterflies < 0) throw FileFormatError("Numero de mariposas fuera de rango", linenum,filename);
+			if (butterflies < 0) throw FileFormatError("Numero de mariposas fuera de rango", linenum, filename);
 		}
 		else if (word == "goal") {
 			streamline >> goal;
 			if (goal < 0) throw FileFormatError("Goal fuera de rango", linenum, filename);
 		}
+		else throw FileFormatError("Mal formato de archivo, palabra clave inesperada", linenum, filename);
 		// Si se ha parseado algo mal
 		if (in.fail()) throw FileFormatError("Mal formato de archivo, conversion fallida", linenum,filename);
 		linenum++;
 	}
-	std::cout << "Nivel " << levelNum << " cargado, objetivo: " << goal << endl;
+	std::cout << "Nivel " << level << " cargado, objetivo: " << goal << endl;
 }
 void
-PlayState::saveGame() const
+PlayState::saveGame(std::string file) const
 {
 	// ostream crea el archivo si no existe, o lo limpia si si
-	ofstream savefile(string(SAVE_ROOT) + "saved.txt");
-	if (!savefile.is_open()) throw FileNotFoundError("saved.txt");
+	ofstream savefile(file);
+	if (!savefile.is_open()) throw FileNotFoundError(file);
 	// Encabezado con datos globales
 	savefile << level << " " << points << " " << bow->GetArrowNum() << " " << endl;
 	savefile << randomGen << endl;
@@ -218,13 +227,14 @@ PlayState::saveGame() const
 	}
 }
 void 
-PlayState::loadGame()
+PlayState::loadGame(std::string file)
 {
+	arrowsOnScreen = 0; // Resetea las flechas en pantalla
 	// Abre el archivo
-	ifstream savefile(string(SAVE_ROOT) + "saved.txt");
-	if (!savefile) throw FileNotFoundError("saved.txt");
+	ifstream savefile(file);
+	if (!savefile) throw FileNotFoundError(file);
 	// Variables lectura
-	int linenum = 1; string line = "";
+	int linenum = 1; string line = ""; 
 	// Variables temporales
 	int arrowLoad; Bow* bowLoad = nullptr;
 	list<SceneObject*> objLoad; 
@@ -249,6 +259,7 @@ PlayState::loadGame()
 			}
 			else if (obj == "Arrow") {
 				objLoad.push_back(new Arrow(this, streamline));
+				arrowsOnScreen++; // Añade flecha en pantalla
 			}
 			else if (obj == "Balloon") {
 				objLoad.push_back(new Balloon(this, streamline));
@@ -259,12 +270,17 @@ PlayState::loadGame()
 			else throw "Objeto de tipo desconocido";
 			++linenum;
 		}
-		loadLevel(level);
+		loadLevel(string(LEVEL_ROOT) + to_string(level) + ".txt"s);
 		// Si todo ha salido bien
-		for (SceneObject* o : objects) delete o; // Liberación de memoria antigua
+		for (GameObject* o : gameObjects) delete o; // Liberación de memoria antigua
+		gameObjects.clear();
 		// Se sobreescribe con la nueva
-		objects = objLoad; 
+		objects.clear();
+		for (SceneObject* o : objLoad) addSceneObject(o); // Se añaden a la lista 
 		if (bowLoad) bow = bowLoad; else throw "Falta arco bro";
+		// Infobar
+		infobar = new InfoBar(this,this);
+		addObject(infobar);
 	}
 	catch (const char* w){
 		for (SceneObject* o : objLoad) delete o; // Liberación de la memoria

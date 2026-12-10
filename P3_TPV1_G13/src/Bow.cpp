@@ -11,6 +11,7 @@ Bow::Bow(PlayState* g, std::istream& in)
 	float v; int n; bool s;
 	if (!(in >> v >> n >> s)) throw "Error al leer parámetros";
 	vel = v; numArrows = n; strung = s;
+	game->addEventListener(this);
 }
 Bow::~Bow()
 {
@@ -76,7 +77,8 @@ void Bow::Shoot()
 		);
 		// Desarma el arco
 		strung = false;
-		// Quita una flecha del total
+		// Quita una flecha del total y la añade al playstate
+		getState()->addArrows(1);
 		--numArrows;
 	}
 }

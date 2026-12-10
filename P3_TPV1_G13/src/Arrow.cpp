@@ -20,6 +20,7 @@ bool Arrow::update(float delta)
 	// Si se sale por la izquierda de la pantalla devuelve false para que el game la destruya
 	if (body.getTopLeftCorner().getX() > SDLApplication::WINDOW_WIDTH) {
 		getState()->removeSceneObject(listIterator); // Se quita de la lista de sceneobjects
+		getState()->addArrows(-1); // Se quita una flecha del PlayState
 		return false;
 	}
 	else return true;

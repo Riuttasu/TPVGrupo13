@@ -56,11 +56,13 @@ private:
 public:
 	// Constructora y destructora
 	PlayState(SDLApplication* g);
+	PlayState(SDLApplication* g, std::string file);
 	~PlayState();
 	// Obtiene el numero de flechas
 	int getArrows() const;
 	// Añade puntos
 	void addPoints(int delta);
+	void addArrows(int delta);
 	int getBalPoints() const { return balloonPoints; }
 	int getPoints() const { return points; }
 	// anade un objeto de escena
@@ -72,10 +74,10 @@ public:
 	bool checkCollision(const Rectangle& rect, int combo) ;
 	// Niveles
 	bool nextLevel(); // Comprueba si hay siguiente nivel, si hay, lo carga
-	void loadLevel(int levelNum); // Cargar nivel de archivo
+	void loadLevel(std::string filename); // Cargar nivel de archivo
 	// Guardar y cargar partida
-	void saveGame() const; // Guardar partida
-	void loadGame(); // Cargar partida
+	void saveGame(std::string file) const; // Guardar partida
+	void loadGame(std::string file); // Cargar partida
 	// HandleEvent
 	void handleEvent(const SDL_Event& event) override;
 };

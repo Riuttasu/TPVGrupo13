@@ -1,6 +1,7 @@
 #include "GameState.h"
-#include "SDLApplication.h"
 #include "PlayState.h"
+#include "fileDialog.h"
+#include "SDLApplication.h"
 #include "Button.h"
 // GameState
 GameState::GameState(SDLApplication* g) : game(g) {}
@@ -45,7 +46,11 @@ void GameState::handleEvent(const SDL_Event& event) {
 	for (EventHandler* handler : eventHandlers)
 		handler->handleEvent(event);
 }
-
+void GameState::loadFileGame(std::string file)
+{
+	PlayState* ps = new PlayState(game, file);
+	game->pushState(ps);
+}
 // MainMenuState
 MainMenuState::MainMenuState(SDLApplication* g) : GameState(g)
 {
@@ -67,10 +72,13 @@ void MainMenuState::render()const
 void MainMenuState::onEnter()
 {
 	addObject(new Button(this, Rectangle{ Point2D<float>(285,230),250,60 }, "Nueva partida", [this](){
+		// Guarda el playstate nuevo y lo pone en la pila de estados como el primero
 		game->replaceState(new PlayState(game));
 	}));
 	addObject(new Button(this, Rectangle{ Point2D<float>(285,300),250,60 }, "Cargar partida", [this](){
-		game->replaceState(new PlayState(game));
+		FileDialog* fd = new FileDialog(this, SAVE_ROOT);
+		fd->openFile([this](std::string s) {loadFileGame(s);});
+		addObject(fd);
 	}));
 	addObject(new Button(this, Rectangle{ Point2D<float>(285,390),250,60 }, "Salir", [this]() {
 		game->replaceState(new PlayState(game));
@@ -78,7 +86,7 @@ void MainMenuState::onEnter()
 }
 
 // PauseState
-PauseState::PauseState(SDLApplication* g) : GameState(g)
+PauseState::PauseState(SDLApplication* g, PlayState* ps) : GameState(g), lastPlayState(ps)
 {
 	onEnter();
 }
@@ -102,16 +110,25 @@ void PauseState::onEnter()
 		game->popState();
 	}));
 	addObject(new Button(this, Rectangle{ Point2D<float>(285,285),250,55 }, "Guardar partida", [this]() {
-		game->popState();
+		FileDialog* fd = new FileDialog(this, SAVE_ROOT);
+		fd->saveFile([this](std::string s) {saveGame(s);});
+		addObject(fd);
 	}));
 	addObject(new Button(this, Rectangle{ Point2D<float>(285,350),250,55 }, "Cargar partida", [this]() {
-		game->popState();
+		FileDialog* fd = new FileDialog(this, SAVE_ROOT);
+		fd->openFile([this](std::string s) {loadFileGame(s);});
+		addObject(fd);
 	}));
 	addObject(new Button(this, Rectangle{ Point2D<float>(285,425),250,55 }, "Volver al inicio", [this]() {
 		game->replaceState(new MainMenuState(game));
 	}));
 }
 
+void PauseState::saveGame(std::string file)
+{
+	if (!lastPlayState) throw GameError("No hay playstate del que guardar ?!?!?!");
+	lastPlayState->saveGame(file);
+}
 // EndState
 EndState::EndState(SDLApplication* g) : GameState(g)
 {

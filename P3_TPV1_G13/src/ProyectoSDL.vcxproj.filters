@@ -31,18 +31,18 @@
     <Filter Include="Archivos de encabezado\Interfaz">
       <UniqueIdentifier>{0f22ee3d-5316-4eb2-9535-cfd10675ac61}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Archivos de código fuente\Ruben">
+      <UniqueIdentifier>{934961da-42a1-4dd8-810b-d4ba8bd38e19}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Archivos de encabezado\Ruben">
+      <UniqueIdentifier>{f9c72d88-71fd-4f64-9722-578d604e49b4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
       <Filter>Archivos de código fuente</Filter>
     </ClCompile>
     <ClCompile Include="PlayState.cpp">
-      <Filter>Archivos de código fuente</Filter>
-    </ClCompile>
-    <ClCompile Include="rectangle.cpp">
-      <Filter>Archivos de código fuente</Filter>
-    </ClCompile>
-    <ClCompile Include="texture.cpp">
       <Filter>Archivos de código fuente</Filter>
     </ClCompile>
     <ClCompile Include="GameObject.cpp">
@@ -69,9 +69,6 @@
     <ClCompile Include="Butterfly.cpp">
       <Filter>Archivos de código fuente\Objetos</Filter>
     </ClCompile>
-    <ClCompile Include="fileDialog.cpp">
-      <Filter>Archivos de código fuente</Filter>
-    </ClCompile>
     <ClCompile Include="GameState.cpp">
       <Filter>Archivos de código fuente</Filter>
     </ClCompile>
@@ -87,17 +84,17 @@
     <ClCompile Include="SDLApplication.cpp">
       <Filter>Archivos de código fuente</Filter>
     </ClCompile>
+    <ClCompile Include="texture.cpp">
+      <Filter>Archivos de código fuente\Ruben</Filter>
+    </ClCompile>
+    <ClCompile Include="rectangle.cpp">
+      <Filter>Archivos de código fuente\Ruben</Filter>
+    </ClCompile>
+    <ClCompile Include="fileDialog.cpp">
+      <Filter>Archivos de código fuente\Ruben</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="rectangle.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="texture.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
-    <ClInclude Include="vector2D.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
     <ClInclude Include="GameObject.h">
       <Filter>Archivos de encabezado\Generica</Filter>
     </ClInclude>
@@ -131,9 +128,6 @@
     <ClInclude Include="EventHandler.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
-    <ClInclude Include="fileDialog.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
     <ClInclude Include="GameState.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
@@ -148,6 +142,18 @@
     </ClInclude>
     <ClInclude Include="SDLApplication.h">
       <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="fileDialog.h">
+      <Filter>Archivos de encabezado\Ruben</Filter>
+    </ClInclude>
+    <ClInclude Include="texture.h">
+      <Filter>Archivos de encabezado\Ruben</Filter>
+    </ClInclude>
+    <ClInclude Include="vector2D.h">
+      <Filter>Archivos de encabezado\Ruben</Filter>
+    </ClInclude>
+    <ClInclude Include="rectangle.h">
+      <Filter>Archivos de encabezado\Ruben</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
