@@ -8,7 +8,6 @@ GameState::GameState(SDLApplication* g) : game(g) {}
 GameState::~GameState()
 {
 	for (GameObject* o : gameObjects) delete o;
-	// TODO delete de eventlisteners
 }
 void GameState::addObject(GameObject* obj)
 {
@@ -17,7 +16,6 @@ void GameState::addObject(GameObject* obj)
 void GameState::addEventListener(EventHandler* ev)
 {
 	eventHandlers.push_back(ev);
-	// TODO enlazar a gameobjects
 }
 void GameState::removeEventListener(EventHandler* ev)
 {

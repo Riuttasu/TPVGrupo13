@@ -155,5 +155,8 @@
     <ClInclude Include="gameStateMachine.h">
       <Filter>Archivos de encabezado\Ruben</Filter>
     </ClInclude>
+    <ClInclude Include="..\libs\misc\include\checkML.h">
+      <Filter>Archivos de encabezado\Ruben</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

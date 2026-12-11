@@ -1,5 +1,6 @@
 #include "SDLApplication.h"
 #include "GameState.h"
+#include "../libs/misc/include/checkML.h"
 // Estructura para especificar las texturas que hay que
 // cargar y el tamaño de su matriz de frames
 struct TextureSpec
@@ -60,16 +61,18 @@ SDLApplication::SDLApplication() : startTime(0)
 }
 SDLApplication::~SDLApplication()
 {
+	// Gamestates, los popea y al ser sharedpointers se borran solitos (o deberian)
+	while (!empty()) popState(); 
+	// Texturas
+	for (auto& texture : textures) {
+		delete texture;
+	}
 	// Cosas SDL
 	TTF_CloseFont(font); // Quita la fuente
 	TTF_DestroyRendererTextEngine(engine); // Quita el motor
 	TTF_Quit(); // Quita TTF
 	SDL_DestroyRenderer(renderer); // Destruye el renderer
 	SDL_DestroyWindow(window); // Destruye la ventana
-	// Texturas
-	for (auto& texture : textures) {
-		delete texture;
-	}
 }
 void SDLApplication::run()
 {
