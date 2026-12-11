@@ -12,7 +12,7 @@ private:
 	int combo = 1; // Para sumar mas puntos
 public:
 	// Constructora
-	Arrow(PlayState* g, Rectangle b, Vector2D<float> s = Vector2D(0.3f, 0.0f));
+	Arrow(PlayState* g, Rectangle b, Vector2D<float> s = Vector2D(0.5f, 0.0f));
 	Arrow(PlayState* g, std::istream& in); // Por archivo
 	// Logica
 	bool update(float delta) override;

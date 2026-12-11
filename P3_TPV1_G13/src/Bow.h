@@ -8,7 +8,7 @@ class PlayState;
 class Bow : public SceneObject, public EventHandler
 {
 private:
-	float vel = 0.25f; // Velocidad de movimiento
+	float vel = 0.67f; // Velocidad de movimiento
 	int dirY = 0; // Direccion de movimiento, 1 abajo, -1 arriba, 0 quieto
 	int numArrows = 5; // Numero de flechas
 	bool strung = false; // Si esta armado o no
