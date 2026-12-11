@@ -1,4 +1,6 @@
 #include "Butterfly.h"
+#include "SDLApplication.h"
+#include "PlayState.h"
 
 // constructor de la mariposa
 Butterfly::Butterfly(PlayState* g, Rectangle b, Vector2D<float> velY, int type)

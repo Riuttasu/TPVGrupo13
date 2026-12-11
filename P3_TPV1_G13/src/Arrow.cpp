@@ -1,4 +1,6 @@
 #include "Arrow.h"
+#include "SDLApplication.h"
+#include "PlayState.h"
 Arrow::Arrow(PlayState* g, Rectangle b, Vector2D<float> s) :
 	MobileObject(g, b, g->getGame()->getTexture(SDLApplication::TextureName::ARROW), s)
 {}

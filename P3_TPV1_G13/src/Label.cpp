@@ -7,7 +7,7 @@ Label::Label(GameState* g, Point2D<float> pos, std::string txt)
 }
 Label::~Label()
 {
-	TTF_DestroyText(text);
+	TTF_DestroyText(text); // Destruye el texto
 }
 bool Label::update(float delta)
 {
@@ -15,5 +15,5 @@ bool Label::update(float delta)
 }
 void Label::render() const
 {
-	TTF_DrawRendererText(text, position.getX(), position.getY());
+	TTF_DrawRendererText(text, position.getX(), position.getY()); // Dibuja el texto
 }

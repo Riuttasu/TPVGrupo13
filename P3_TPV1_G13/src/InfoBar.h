@@ -15,8 +15,10 @@ private:
 	Rectangle arrows; // Rectangulo de la primera flecha
 	TTF_Text* text; // Texto para puntos
 public:
+	// Constructora y destructora
 	InfoBar(GameState* game, PlayState* ps);
 	~InfoBar();
+	// Logica
 	void render() const override;
 	bool update(float delta) override;
 };

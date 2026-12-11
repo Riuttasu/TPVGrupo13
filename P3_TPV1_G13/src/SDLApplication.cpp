@@ -30,8 +30,8 @@ SDLApplication::SDLApplication() : startTime(0)
 		throw SDLError("Window or renderer: ");
 	// Texto y motor de texto
 	if (!TTF_Init()) throw SDLError("Text: ");
-	font = TTF_OpenFont("../assets/font/font.ttf", 24);
-	if (!font) throw FileNotFoundError("../assets/font/font.ttf");
+	font = TTF_OpenFont("../assets/fonts/Macondo-Regular.ttf", 24);
+	if (!font) throw FileNotFoundError("../assets/fonts/Macondo-Regular.ttf");
 	engine = TTF_CreateRendererTextEngine(renderer);
 	if (!engine) throw SDLError("Engine: ");
 
@@ -73,11 +73,12 @@ SDLApplication::~SDLApplication()
 }
 void SDLApplication::run()
 {
+	// El juego comienza con el menu principal
 	pushState(new MainMenuState(this));
 	// bucle principal
 	while (!exit && !empty()) {
 		startTime = SDL_GetTicks();
-		// Manejo de eventos
+		// Manejo de eventos, el quit se maneja desde fuera
 		SDL_Event event;
 		if (SDL_PollEvent(&event)) {
 			if (event.type == SDL_EVENT_QUIT) { exit = true; break; }

@@ -45,7 +45,8 @@ void
 PlayState::update(float delta)
 {
 	// Comprueba el objetivo
-	if (points >= goal) nextLevel();
+	if (points >= goal) 
+		if(!nextLevel()) game->replaceState(new EndState(game)); // Si no hay siguiente nivel acaba el juego
 	// Si se ha quedado sin flechas
 	else if (getArrows() == 0 && arrowsOnScreen == 0) game->replaceState(new EndState(game)); 
 	// Gamestate delega el update a la lista de gameobjects

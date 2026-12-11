@@ -1,4 +1,6 @@
-#pragma once
+#ifndef BUTTON_H
+#define BUTTON_H
+
 // Includes
 #include <functional>
 #include <vector>
@@ -21,9 +23,10 @@ public:
 	~Button();
 	// Otros metodos
 	void connect(Callback func); // Anadir otra funcion al boton
+	// Overrides
 	bool update(float delta) override;
 	void render() const override;
 	void handleEvent(const SDL_Event& event) override;
 
 };
-
+#endif // !BUTTON_H

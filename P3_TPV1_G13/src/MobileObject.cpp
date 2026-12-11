@@ -13,7 +13,7 @@ bool MobileObject::update(float delta)
 {
 	body.move(speed * delta);
 	// No tiene condicion de destruirse
-	return false;
+	return true;
 }
 void MobileObject::Save(std::ostream& out) const
 {

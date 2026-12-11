@@ -1,10 +1,10 @@
-#pragma once
+#ifndef GAMESTATE_H
+#define GAMESTATE_H
+
 // Includes
 #include <list>
 #include <string>
 #include <SDL3/SDL.h>
-#include "EventHandler.h"
-#include "GameObject.h"
 // Declaraciones anticipadas
 class SDLApplication;
 class GameObject;
@@ -24,7 +24,7 @@ protected:
 	// Lista de manejadores de eventos del juego
 	std::list<EventHandler*> eventHandlers;
 	virtual void onEnter() = 0; // Al cargar el estado
-	void loadFileGame(std::string file);
+	void loadFileGame(std::string file); // Carga un playstate desde archivo
 public:
 	// Creaccion y destruccion
 	GameState(SDLApplication* g); 
@@ -72,3 +72,5 @@ public:
 	~EndState();
 	void render() const override; // para poder poner el fondo
 };
+
+#endif // !GAMESTATE_H

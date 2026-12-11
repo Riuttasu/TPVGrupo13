@@ -1,4 +1,6 @@
-#pragma once
+#ifndef LABEL_H
+#define LABEL_H
+
 // Includes
 #include <string>
 #include <SDL3_ttf/SDL_ttf.h>
@@ -18,4 +20,4 @@ public:
 	bool update(float delta) override;
 	void render() const override;
 };
-
+#endif // !LABEL_H

@@ -1,10 +1,8 @@
-#pragma once
 #ifndef BOW_H
-#include "SDLApplication.h"
-#include "PlayState.h"
+#define BOW_H
+#include "EventHandler.h"
 #include "SceneObject.h"
 #include "rectangle.h"
-#include <SDL3/SDL.h>
 // Declaraciones anticipadas
 class PlayState;
 class Bow : public SceneObject, public EventHandler
@@ -17,7 +15,7 @@ private:
 public:
 	// Constructora y destructora
 	Bow(PlayState* game, Rectangle b, int a);
-	Bow(PlayState* g, std::istream& in);
+	Bow(PlayState* g, std::istream& in); // Por archivo
 	~Bow();
 	// Getters
 	int GetArrowNum() const { return numArrows; };
@@ -32,7 +30,6 @@ public:
 	// Para guardar en archivo
 	void Save(std::ostream& out) const override;
 };
-#define BOW_H
 #endif // !BOW_H
 
 

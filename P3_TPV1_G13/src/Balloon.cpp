@@ -1,5 +1,6 @@
 #include "Balloon.h"
-
+#include "SDLApplication.h"
+#include "PlayState.h"
 
 // constructor del globo
 Balloon::Balloon(PlayState* g, Rectangle b, Vector2D<float> velY, int color)

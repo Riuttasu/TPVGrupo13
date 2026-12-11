@@ -27,7 +27,7 @@ void InfoBar::render() const
 		}
 	}
 	// Texto
-	TTF_DrawRendererText(text, SDLApplication::WINDOW_WIDTH - 40, 0);
+	TTF_DrawRendererText(text, SDLApplication::WINDOW_WIDTH - 70, 0);
 }
 bool InfoBar::update(float delta) { 
 	TTF_SetTextString(text, std::to_string(playState->getPoints()).c_str(), 0);

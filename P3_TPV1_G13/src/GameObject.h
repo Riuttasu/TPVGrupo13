@@ -1,4 +1,3 @@
-#pragma once
 #ifndef GAMEOBJECT_H
 #define GAMEOBJECT_H
 // Includes
@@ -8,12 +7,13 @@ class SceneObject;
 class GameObject
 {
 protected:
-	GameState* game;
+	GameState* game; // Puntero al estado del juego al que pertenece
 public:
 	GameObject(GameState* g);
 	virtual ~GameObject() = default; // Destructora virtual importante
-	virtual void render() const;
-	virtual bool update(float delta) = 0; // Funcion puramente virtual
+	// Update y Render puramente virtuales, gameobject es una clase abstracta
+	virtual void render() const = 0; 
+	virtual bool update(float delta) = 0; 
 };
 #endif // !GAMEOBJECT_H
 

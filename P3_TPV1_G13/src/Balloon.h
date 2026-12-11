@@ -1,8 +1,5 @@
-#pragma once
 #ifndef BALLOON_H
 #define BALOOON_H
-#include "SDLApplication.h"
-#include "PlayState.h"
 #include "MobileObject.h"
 #include "vector2D.h"
 #include "rectangle.h"
@@ -32,7 +29,7 @@ public:
 
 	// detector de colisiones
 	bool hit(const Rectangle& obj) override;
-
+	// Para guardar
 	void Save(std::ostream& out) const override; 
 };
 #endif // !BALLOON_H

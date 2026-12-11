@@ -34,17 +34,19 @@ private:
 	// Bucle principal
 	void update(float delta) override;
 	void onEnter() override;
+	void handleEvent(const SDL_Event& event) override;
 	int level;
-	// spawn de globos
-	void addBalloonLogic(float delta);
-	// Generador de aleatorios
-	std::mt19937_64 randomGen; 
 	int points = 0; // Puntos
 	int arrowsOnScreen = 0; // Numero actual de flechas en pantalla
+	// spawn de globos
+	void addBalloonLogic(float delta);
+	// Spawnea el número de mariposas dadas por el nivel 
+	void spawnButterflies();
+	// Generador de aleatorios
+	std::mt19937_64 randomGen; 
 	// Elementos del juego
 	Bow* bow = nullptr; // Arco
 	InfoBar* infobar = nullptr; // InfoBar
-	fileDialog* fileDia = nullptr; 
 	std::list<SceneObject*> objects; // Lista polimorfica de objetos
 	// Variables cambiadas por archivo
 	int maxArrows = 5; // Numero maximo de flechas
@@ -58,18 +60,16 @@ public:
 	PlayState(SDLApplication* g);
 	PlayState(SDLApplication* g, std::string file);
 	~PlayState();
-	// Obtiene el numero de flechas
-	int getArrows() const;
-	// Añade puntos
-	void addPoints(int delta);
-	void addArrows(int delta);
+	// Getters
+	int getArrows() const; // Obtiene el numero de flechas
 	int getBalPoints() const { return balloonPoints; }
 	int getPoints() const { return points; }
-	// anade un objeto de escena
-	void addSceneObject(SceneObject* obj);
-	// Destruye un objeto
+	// Añadir
+	void addPoints(int delta); // Añade puntos
+	void addArrows(int delta); // Añade flechas
+	void addSceneObject(SceneObject* obj); // anade un objeto de escena
+	// Destruye un objeto 
 	void removeSceneObject(std::list<SceneObject*>::iterator it);
-	void spawnButterflies(); // Spawnea el número de mariposas dadas por el nivel 
 	// Comprueba si hay algún objeto colocado en ese rectángulo
 	bool checkCollision(const Rectangle& rect, int combo) ;
 	// Niveles
@@ -78,8 +78,6 @@ public:
 	// Guardar y cargar partida
 	void saveGame(std::string file) const; // Guardar partida
 	void loadGame(std::string file); // Cargar partida
-	// HandleEvent
-	void handleEvent(const SDL_Event& event) override;
 };
 
 

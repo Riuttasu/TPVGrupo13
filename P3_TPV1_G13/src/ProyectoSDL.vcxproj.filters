@@ -72,9 +72,6 @@
     <ClCompile Include="GameState.cpp">
       <Filter>Archivos de código fuente</Filter>
     </ClCompile>
-    <ClCompile Include="gameStateMachine.cpp">
-      <Filter>Archivos de código fuente</Filter>
-    </ClCompile>
     <ClCompile Include="Button.cpp">
       <Filter>Archivos de código fuente\Interfaz</Filter>
     </ClCompile>
@@ -91,6 +88,9 @@
       <Filter>Archivos de código fuente\Ruben</Filter>
     </ClCompile>
     <ClCompile Include="fileDialog.cpp">
+      <Filter>Archivos de código fuente\Ruben</Filter>
+    </ClCompile>
+    <ClCompile Include="gameStateMachine.cpp">
       <Filter>Archivos de código fuente\Ruben</Filter>
     </ClCompile>
   </ItemGroup>
@@ -131,9 +131,6 @@
     <ClInclude Include="GameState.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
-    <ClInclude Include="gameStateMachine.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
     <ClInclude Include="Button.h">
       <Filter>Archivos de encabezado\Interfaz</Filter>
     </ClInclude>
@@ -153,6 +150,9 @@
       <Filter>Archivos de encabezado\Ruben</Filter>
     </ClInclude>
     <ClInclude Include="rectangle.h">
+      <Filter>Archivos de encabezado\Ruben</Filter>
+    </ClInclude>
+    <ClInclude Include="gameStateMachine.h">
       <Filter>Archivos de encabezado\Ruben</Filter>
     </ClInclude>
   </ItemGroup>

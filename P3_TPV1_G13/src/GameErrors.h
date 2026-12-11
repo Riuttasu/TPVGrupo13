@@ -1,4 +1,5 @@
-#pragma once
+#ifndef GAMEERRORS_H
+#define GAMEERRORS_H
 // Includes
 #include <stdexcept>
 #include <string>
@@ -25,6 +26,12 @@ public:
 // Mal formato de archivo, requiere de linea
 class FileFormatError : public GameError
 {
+private:
+	int errorLine;
+	string errorFile;
 public:
-	FileFormatError(string what, int line, string filename) : GameError(what + ": linea " + to_string(line) + ", archivo " + filename) {}
+	FileFormatError(string what, int line, string filename) : GameError(what + ": linea " + to_string(line) + ", archivo " + filename), errorLine(line),errorFile(filename) {}
+	int getLine() const { return errorLine; }
+	string getFile() const { return errorFile; }
 };
+#endif // !GAMEERRORS_H

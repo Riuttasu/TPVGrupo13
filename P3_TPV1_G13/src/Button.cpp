@@ -2,7 +2,7 @@
 #include "SDLApplication.h"
 #include "GameState.h"
 Button::Button(GameState* g, Rectangle pos, std::string txt,Callback func)
-	: Label(g,pos.getTopLeftCorner(), txt) , boundingBox(pos.to_sdl()), hover(false)
+	: Label(g, Point2D<float>(pos.getTopLeftCorner().getX() + pos.getWidth() / 10, pos.getTopLeftCorner().getY() + pos.getHeight()/4), txt), boundingBox(pos.to_sdl()), hover(false)
 {
 	// Conectamos el handleEvent con el Game
 	funcs.push_back(func);
@@ -20,9 +20,12 @@ Button::update(float delta)
 
 	// Comprueba si el ratón está sobre el rectángulo
 	hover = SDL_PointInRectFloat(&point, &boundingBox);
+	// No tiene condicion de destruccion
 	return true;
 }
-
+void Button::connect(Callback func) {
+	funcs.push_back(func);
+}
 void
 Button::render() const
 {
@@ -38,6 +41,7 @@ Button::render() const
 
 	// Restablece el color de fondo (para el SDL_RenderClear)
 	SDL_SetRenderDrawColor(game->getGame()->getRenderer(), 0, 0, 0, 225);
+	// Render del texto
 	Label::render();
 }
 

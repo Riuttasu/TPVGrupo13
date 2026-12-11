@@ -1,5 +1,7 @@
 #include "Bow.h"
 #include "Arrow.h"
+#include "SDLApplication.h"
+#include "PlayState.h"
 Bow::Bow(PlayState* g, Rectangle b, int a) :
 	SceneObject(g,b,g->getGame()->getTexture(SDLApplication::TextureName::BOW)), numArrows(a)
 {
