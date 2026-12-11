@@ -79,7 +79,7 @@ void MainMenuState::onEnter()
 		addObject(fd);
 	}));
 	addObject(new Button(this, Rectangle{ Point2D<float>(285,390),250,60 }, "Salir", [this]() {
-		game->replaceState(new PlayState(game));
+		game->quit();
 	}));
 }
 
@@ -155,6 +155,6 @@ void EndState::onEnter()
 		game->replaceState(new MainMenuState(game));
 	}));
 	addObject(new Button(this, Rectangle{ Point2D<float>(285,425),250,55 }, "Salir", [this]() {
-		game->replaceState(new MainMenuState(game)); // ToDo cambiar
+		game->quit();
 	}));
 }

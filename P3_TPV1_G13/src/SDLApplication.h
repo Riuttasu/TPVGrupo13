@@ -20,6 +20,8 @@ public:
 	// Tamaño real de la ventana
 	static constexpr int WINDOW_WIDTH = 800;
 	static constexpr int WINDOW_HEIGHT = 600;
+	// para poder salir del juego
+	void quit(){ exit = true; }
 	enum TextureName
 	{
 		BOW = 0,
