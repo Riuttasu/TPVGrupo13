@@ -120,6 +120,7 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MobileObject.cpp" />
     <ClCompile Include="rectangle.cpp" />
+    <ClCompile Include="Reward.cpp" />
     <ClCompile Include="SceneObject.cpp" />
     <ClCompile Include="SDLApplication.cpp" />
     <ClCompile Include="texture.cpp" />
@@ -142,6 +143,7 @@
     <ClInclude Include="MobileObject.h" />
     <ClInclude Include="PlayState.h" />
     <ClInclude Include="rectangle.h" />
+    <ClInclude Include="Reward.h" />
     <ClInclude Include="SceneObject.h" />
     <ClInclude Include="SDLApplication.h" />
     <ClInclude Include="texture.h" />

@@ -28,6 +28,7 @@ public:
 	static constexpr int BOW_WIDTH = 80, BOW_HEIGHT = 100;
 	static constexpr int BALLOON_WIDTH = 60, BALLOON_HEIGHT = 90;
 	static constexpr int BUTTERFLY_WIDTH = 32, BUTTERFLY_HEIGHT = 32;
+	static constexpr int REWARD_WIDTH = 40, REWARD_HEIGHT = 20;
 	// ints aleatorios
 	int randomInt(int min, int max) { return std::uniform_int_distribution<int>(min, max)(randomGen); }
 private:
@@ -38,10 +39,10 @@ private:
 	int level;
 	int points = 0; // Puntos
 	int arrowsOnScreen = 0; // Numero actual de flechas en pantalla
-	// spawn de globos
-	void addBalloonLogic(float delta);
-	// Spawnea el número de mariposas dadas por el nivel 
-	void spawnButterflies();
+	// spawn 
+	void addBalloonLogic(float delta); // Spawn de globos
+	void spawnButterflies(); // Spawnea el número de mariposas dadas por el nivel 
+	void spawnReward(Point2D<float> pos, int type); // Spawnea el reward con el tipo dado
 	// Generador de aleatorios
 	std::mt19937_64 randomGen; 
 	// Elementos del juego

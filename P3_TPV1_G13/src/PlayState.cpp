@@ -12,6 +12,7 @@ using namespace std;
 #include "Bow.h"
 #include "Arrow.h"
 #include "Balloon.h"
+#include "Reward.h"
 #include "InfoBar.h"
 #include "rectangle.h"
 #include "texture.h"
@@ -110,6 +111,11 @@ PlayState::addPoints(int delta)
 {
 	points += delta;
 }
+void
+PlayState::spawnReward(Point2D<float> pos, int type) {
+	try { addSceneObject(new Reward(this, Rectangle(pos, REWARD_WIDTH,REWARD_HEIGHT), Vector2D<float>(0,0.2f), type)); }
+	catch (...) { throw GameError("Tipo invalido o error al spawnear recompensa"); }
+}
 bool
 PlayState::checkCollision(const Rectangle& rect,int combo = 0)
 {
@@ -125,7 +131,7 @@ PlayState::checkCollision(const Rectangle& rect,int combo = 0)
 void
 PlayState::handleEvent(const SDL_Event& event)
 {
-	if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_0) points += 10;
+	if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_0) spawnReward(Point2D<float>(SDLApplication::WINDOW_WIDTH/2,SDLApplication::WINDOW_HEIGHT/2),1); // Hack super guay para conseguir puntos
 	if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE) game->pushState(new PauseState(game,this));
 	else GameState::handleEvent(event);
 }
@@ -267,6 +273,9 @@ PlayState::loadGame(std::string file)
 			}
 			else if (obj == "Butterfly") {
 				objLoad.push_back(new Butterfly(this, streamline));
+			}
+			else if (obj == "Reward") {
+				objLoad.push_back(new Reward(this, streamline));
 			}
 			else throw "Objeto de tipo desconocido";
 			++linenum;

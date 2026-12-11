@@ -93,6 +93,9 @@
     <ClCompile Include="gameStateMachine.cpp">
       <Filter>Archivos de código fuente\Ruben</Filter>
     </ClCompile>
+    <ClCompile Include="Reward.cpp">
+      <Filter>Archivos de código fuente\Objetos</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="GameObject.h">
@@ -157,6 +160,9 @@
     </ClInclude>
     <ClInclude Include="..\libs\misc\include\checkML.h">
       <Filter>Archivos de encabezado\Ruben</Filter>
+    </ClInclude>
+    <ClInclude Include="Reward.h">
+      <Filter>Archivos de encabezado\Objetos</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
