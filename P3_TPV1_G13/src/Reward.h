@@ -15,7 +15,7 @@ public:
 		EXTRA_ARROWS
 	};
 private:
-	const int animationTime = 500; // tiempo de la animacion, en milisegundos
+	const int animationTime = 400; // tiempo de la animacion, en milisegundos
 	int type; // Tipo de recompensa
 	bool shot = false; // Si ha sido disparado
 	int animFrame = 0; // frame de la animación

@@ -26,6 +26,8 @@ PlayState::PlayState(SDLApplication* g)
 	bow = new Bow(this, Rectangle(Point2D<float>(SDLApplication::WINDOW_WIDTH / 15, SDLApplication::WINDOW_HEIGHT / 2), BOW_WIDTH, BOW_HEIGHT), maxArrows);
 	addSceneObject(bow); // Lo añade a la lista de objetos
 	spawnButterflies();
+	spawnReward(Point2D<float>(500,10), 0); // prueba
+	spawnReward(Point2D<float>(400, 70), 1); // prueba
 	infobar = new InfoBar(this,this); GameState::addObject(infobar);
 }
 PlayState::PlayState(SDLApplication* g, std::string file)
@@ -113,7 +115,7 @@ PlayState::addPoints(int delta)
 }
 void
 PlayState::spawnReward(Point2D<float> pos, int type) {
-	try { addSceneObject(new Reward(this, Rectangle(pos, REWARD_WIDTH,REWARD_HEIGHT), Vector2D<float>(0,0.2f), type)); }
+	try { addSceneObject(new Reward(this, Rectangle(pos, REWARD_WIDTH,REWARD_HEIGHT), Vector2D<float>(0,0.1f), type)); }
 	catch (...) { throw GameError("Tipo invalido o error al spawnear recompensa"); }
 }
 bool

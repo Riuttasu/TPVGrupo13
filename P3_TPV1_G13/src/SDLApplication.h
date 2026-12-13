@@ -28,6 +28,7 @@ public:
 		ARROW,
 		BALLOON,
 		BUTTERFLY,
+		REWARD,
 		MENU_BG,
 		NUM_TEXTURES
 	};
