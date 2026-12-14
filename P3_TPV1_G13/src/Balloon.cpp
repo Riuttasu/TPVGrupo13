@@ -28,25 +28,20 @@ void Balloon::render() const{
 bool Balloon::update(float delta){
 	// si el globo es estallado por una flecha y aún no se ha terminado la animación de la explosión
 	if (exploded) { // si explota no se mueve
-		// se cuenta el tiempo
-		accumulatedTime += delta;
-		// si ha pasado el tiempo de un frame
-		if (accumulatedTime >= animationTime / 5) { 
+		accumulatedTime += delta; // se cuenta el tiempo
+		if (accumulatedTime >= animationTime / 5) {  // si ha pasado el tiempo de un frame
 			accumulatedTime = 0; // se reinicia el contador
 			if (animFrame < 5) animFrame++; // si no se ha llegado al ultimo frame se avanza
-			// si se ha llegado al ultimo frame se destruye
-			else
-			{
+			else{ // si se ha llegado al ultimo frame se destruye
+				mayReward();
 				getState()->removeSceneObject(listIterator); // Se quita de la lista de sceneobjects
 				return false;
 			} 
 		}
 	}
 	else {
-		// Movimiento
-		MobileObject::update(delta);
-		// si el globo se sale de la pantalla
-		if (body.getTopLeftCorner().getY() + body.getHeight() < 0) {
+		MobileObject::update(delta); // Movimiento
+		if (body.getTopLeftCorner().getY() + body.getHeight() < 0) { // si el globo se sale de la pantalla
 			getState()->removeSceneObject(listIterator); // Se quita de la lista de sceneobjects
 			return false; // el globo ha salido de la pantalla
 		}
@@ -58,11 +53,22 @@ bool Balloon::update(float delta){
 bool Balloon::hit(const Rectangle& obj)
 {
 	if (!exploded && obj.hasIntersection(body)){
-		exploded = true;
+		exploded = true; // se activa flag
 		return true;
 	}
 	return false;
 }
+
+// solicitar reward a playState y sacar pos del spawn
+void Balloon::mayReward() {
+	int rewardW = getState()->REWARD_WIDTH; // para cálculo de posición, no números mágicos :D
+	Point2D<float> topleft = body.getTopLeftCorner();
+	float spawnX = topleft.getX() + (body.getWidth() - rewardW) / 2;
+	float spawnY = topleft.getY() + body.getHeight() / 2;
+	Point2D<float> spawnPos(spawnX, spawnY); // se saca la posición correcta
+	getState()->requestReward(spawnPos); // se pide una reward, playState se encarga del resto
+}
+
 void Balloon::Save(std::ostream& out) const
 {
 	out << "Balloon ";

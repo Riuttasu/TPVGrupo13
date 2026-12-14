@@ -45,7 +45,9 @@ private:
 	void spawnButterflies(); // Spawnea el número de mariposas dadas por el nivel 
 	void spawnReward(Point2D<float> pos, int type); // Spawnea el reward con el tipo dado
 	// Generador de aleatorios
-	std::mt19937_64 randomGen; 
+	std::mt19937_64 randomGen;
+	// valores de probablidad
+	const int rewardProb = 70;
 	// Elementos del juego
 	Bow* bow = nullptr; // Arco
 	InfoBar* infobar = nullptr; // InfoBar
@@ -71,6 +73,7 @@ public:
 	void addArrows(int delta); // Añade flechas
 	void addExtraArrows(int n); // añade flechas a bow
 	void addSceneObject(SceneObject* obj); // anade un objeto de escena
+	void requestReward(Point2D<float> pos); // pide una recompensa y se encarga de la aletoriedad
 	// Destruye un objeto 
 	void removeSceneObject(std::list<SceneObject*>::iterator it);
 	// Comprueba si hay algún objeto colocado en ese rectángulo

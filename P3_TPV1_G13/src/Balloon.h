@@ -15,6 +15,8 @@ private:
 	bool exploded = false; // para la animación de la explosión del globo
 	int animFrame = 0; // para la animación de la explosión del globo
 	float accumulatedTime = 0; // tiempo que ha pasado para la animación de la explosión del globo
+	//solicitar reward a playState y sacar pos del spawn
+	void mayReward();
 public:
 	// constructor
 	Balloon(PlayState* g, Rectangle b, Vector2D<float> velY, int color);

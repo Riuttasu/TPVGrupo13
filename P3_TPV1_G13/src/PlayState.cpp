@@ -26,8 +26,6 @@ PlayState::PlayState(SDLApplication* g)
 	bow = new Bow(this, Rectangle(Point2D<float>(SDLApplication::WINDOW_WIDTH / 15, SDLApplication::WINDOW_HEIGHT / 2), BOW_WIDTH, BOW_HEIGHT), maxArrows);
 	addSceneObject(bow); // Lo añade a la lista de objetos
 	spawnButterflies();
-	spawnReward(Point2D<float>(500,10), 0); // prueba
-	spawnReward(Point2D<float>(400, 70), 1); // prueba
 	infobar = new InfoBar(this,this); GameState::addObject(infobar);
 }
 PlayState::PlayState(SDLApplication* g, std::string file)
@@ -119,6 +117,14 @@ void
 PlayState::addPoints(int delta)
 {
 	points += delta;
+}
+void
+PlayState::requestReward(Point2D<float> pos) {
+	int currentRes = randomInt(1, 100); // se genera un número entre 0 y 100
+	if (currentRes <= rewardProb) { // si el número es menor que el porcentaje de probabilidad, se genera reward
+		int randomType = randomInt(0, 1); // se decide aleatoriamente qué tipo recompensa
+		spawnReward(pos, randomType);
+	}
 }
 void
 PlayState::spawnReward(Point2D<float> pos, int type) {
