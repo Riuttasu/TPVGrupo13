@@ -50,10 +50,10 @@ PlayState::update(float delta)
 	// Comprueba el objetivo o si se ha pedido pasar de nivel
 	if (points >= goal || levelUpRequested) {
 		levelUpRequested = false;
-		if (!nextLevel()) game->replaceState(new EndState(game)); // Si no hay siguiente nivel acaba el juego
+		if (!nextLevel()) game->replaceState(new EndState(game, level, points)); // Si no hay siguiente nivel acaba el juego
 	}
 	// Si se ha quedado sin flechas
-	if (getArrows() == 0 && arrowsOnScreen == 0) game->replaceState(new EndState(game)); 
+	if (getArrows() == 0 && arrowsOnScreen == 0) game->replaceState(new EndState(game, level, points)); 
 	// Gamestate delega el update a la lista de gameobjects
 	GameState::update(delta);
 	// generacion de globos

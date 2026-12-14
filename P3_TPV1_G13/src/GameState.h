@@ -65,10 +65,12 @@ public:
 class EndState : public GameState
 {
 private:
+	int finalLevel = 1; // nivel alcanzado
+	int finalPoints = 0; // puntos obtenidos
 	void onEnter() override; // Al cargar el estado
 public:
 	// Constructora y destructora
-	EndState(SDLApplication* g);
+	EndState(SDLApplication* g, int level = 1, int points = 0);
 	~EndState();
 	void render() const override; // para poder poner el fondo
 };

@@ -128,8 +128,10 @@ void PauseState::saveGame(std::string file)
 	lastPlayState->saveGame(file);
 }
 // EndState
-EndState::EndState(SDLApplication* g) : GameState(g)
+EndState::EndState(SDLApplication* g, int level, int points) : GameState(g)
 {
+	finalLevel = level;
+	finalPoints = points;
 	onEnter();
 }
 EndState::~EndState()
@@ -149,6 +151,8 @@ void EndState::render()const
 void EndState::onEnter()
 {
 	// nivel alcanzado
+	addObject(new Label(this, Point2D<float>(285, 230), "Nivel alcanzado: " + std::to_string(finalLevel)));
+	addObject(new Label(this, Point2D<float>(285, 280), "Puntos conseguidos: " + std::to_string(finalPoints)));
 	// puntuacion
 	//botones
 	addObject(new Button(this, Rectangle{ Point2D<float>(285,360),250,55 }, "Volver al inicio", [this]() {
