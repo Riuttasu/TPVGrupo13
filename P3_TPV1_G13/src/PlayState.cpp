@@ -86,6 +86,11 @@ void
 PlayState::addArrows(int delta) {
 	arrowsOnScreen += delta;
 }
+// añade flechas en el propio bow
+void
+PlayState::addExtraArrows(int n) {
+	bow->addArrows(n);
+}
 void 
 PlayState::removeSceneObject(list<SceneObject*>::iterator it)
 {

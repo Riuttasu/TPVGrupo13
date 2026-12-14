@@ -27,6 +27,8 @@ public:
 	void render() const override;
 	// Disparo
 	void Shoot();
+	// agregar flechas
+	void addArrows(int n);
 	// Para guardar en archivo
 	void Save(std::ostream& out) const override;
 };

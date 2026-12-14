@@ -69,6 +69,7 @@ public:
 	// Añadir
 	void addPoints(int delta); // Añade puntos
 	void addArrows(int delta); // Añade flechas
+	void addExtraArrows(int n); // añade flechas a bow
 	void addSceneObject(SceneObject* obj); // anade un objeto de escena
 	// Destruye un objeto 
 	void removeSceneObject(std::list<SceneObject*>::iterator it);

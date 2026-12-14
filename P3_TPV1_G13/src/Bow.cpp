@@ -84,6 +84,9 @@ void Bow::Shoot()
 		--numArrows;
 	}
 }
+void Bow::addArrows(int n) {
+	numArrows += n;
+}
 void Bow::Save(std::ostream& out) const
 {
 	out << "Bow ";

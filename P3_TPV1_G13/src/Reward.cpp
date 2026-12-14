@@ -57,17 +57,17 @@ bool Reward::hit(const Rectangle& obj)
 }
 
 void Reward::applyEffect(int type) {
-	switch (type) {
+	switch (type) { // efecto depende del tipo
 		case 0: effectNextLevel(); break;
 		case 1: effectExtraArrows(); break;
 		default: break;
 	}
 }
 void Reward::effectNextLevel() {
-	getState()->requestNextLevel();
+	getState()->requestNextLevel(); // pide pasar de nivel
 }
 void Reward::effectExtraArrows() {
-	
+	getState()->addExtraArrows(3); // añade 3 flechas
 }
 
 void Reward::Save(std::ostream& out) const
