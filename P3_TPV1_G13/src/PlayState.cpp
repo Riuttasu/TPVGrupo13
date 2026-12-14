@@ -146,7 +146,7 @@ PlayState::checkCollision(const Rectangle& rect,int combo = 0)
 void
 PlayState::handleEvent(const SDL_Event& event)
 {
-	if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_0) spawnReward(Point2D<float>(SDLApplication::WINDOW_WIDTH/2,SDLApplication::WINDOW_HEIGHT/2),1); // Hack super guay para conseguir puntos
+	// Se maneja la pausa, si no se delega a los eventhandlers
 	if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE) game->pushState(new PauseState(game,this));
 	else GameState::handleEvent(event);
 }

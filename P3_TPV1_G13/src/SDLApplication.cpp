@@ -1,6 +1,5 @@
 #include "SDLApplication.h"
 #include "GameState.h"
-#include "../libs/misc/include/checkML.h"
 // Estructura para especificar las texturas que hay que
 // cargar y el tamaño de su matriz de frames
 struct TextureSpec

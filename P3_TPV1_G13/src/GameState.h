@@ -10,13 +10,13 @@ class SDLApplication;
 class GameObject;
 class EventHandler;
 class PlayState;
-// Constantes
-static constexpr const char* LEVEL_ROOT = "../assets/levels/";
-static constexpr const char* SAVE_ROOT = "../assets/";
 // Clase principal
 class GameState
 {
 protected:
+	// Constantes
+	static constexpr const char* LEVEL_ROOT = "../assets/levels/";
+	static constexpr const char* SAVE_ROOT = "../assets/";
 	// Puntero al juego
 	SDLApplication* game;
 	// Lista de objetos del juego

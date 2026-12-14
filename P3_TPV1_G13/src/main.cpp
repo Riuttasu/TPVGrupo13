@@ -7,8 +7,7 @@
 //
 #include <SDL3/SDL.h>
 #include <iostream>
-#include "SDLApplication.h"
-#include "../libs/misc/include/checkML.h"
+#include "SDLApplication.h"	
 using namespace std;
 int main(int argc, char* argv[])
 {

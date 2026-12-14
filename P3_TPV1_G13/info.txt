@@ -1,4 +1,10 @@
 Integrantes del grupo:
 Leo Reyes Funk
 Lune Redondo Vaillo
-Funcionalidades:
+Funcionalidades y cosas que no hemos hecho:
+
+Otras cosas:
+El Rewards pone que herede de SceneObject, pero al moverse constantemente hacia abajo desde que se instancia he pensado que quedaría mejor que herede de MobileObject
+Los throws de cadenas de caracteres al cargar partida de archivo luego se capturan y se lanza fileformaterror, por si esos son las excepciones de la practica 1 de los comentarios de la entrega
+Opcionales:
+Biblioteca TTF para la creación de labels y botones, esta vez no deberia de dar memory leaks espero

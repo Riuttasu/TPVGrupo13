@@ -61,7 +61,7 @@ bool Balloon::hit(const Rectangle& obj)
 
 // solicitar reward a playState y sacar pos del spawn
 void Balloon::mayReward() {
-	int rewardW = getState()->REWARD_WIDTH; // para cálculo de posición, no números mágicos :D
+	int rewardW = PlayState::REWARD_WIDTH; // para cálculo de posición, no números mágicos :D
 	Point2D<float> topleft = body.getTopLeftCorner();
 	float spawnX = topleft.getX() + (body.getWidth() - rewardW) / 2;
 	float spawnY = topleft.getY() + body.getHeight() / 2;
