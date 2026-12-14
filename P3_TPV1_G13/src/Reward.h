@@ -28,6 +28,9 @@ public:
 	void render() const override;
 	bool update(float delta) override;
 	bool hit(const Rectangle& obj) override; // detector de colisiones
+	void applyEffect(int type); // aplica el efecto correspondiente
+	void effectNextLevel(); // si es pasar al siguiente nivel
+	void effectExtraArrows(); // si es obtener flechas extra
 	// Guardado
 	void Save(std::ostream& out) const override;
 };

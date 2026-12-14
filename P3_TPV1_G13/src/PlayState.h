@@ -39,6 +39,7 @@ private:
 	int level;
 	int points = 0; // Puntos
 	int arrowsOnScreen = 0; // Numero actual de flechas en pantalla
+	bool levelUpRequested = false;
 	// spawn 
 	void addBalloonLogic(float delta); // Spawn de globos
 	void spawnButterflies(); // Spawnea el número de mariposas dadas por el nivel 
@@ -74,6 +75,7 @@ public:
 	// Comprueba si hay algún objeto colocado en ese rectángulo
 	bool checkCollision(const Rectangle& rect, int combo) ;
 	// Niveles
+	void requestNextLevel() { levelUpRequested = true; }; // para si una recompensa quiere pasar de nivel
 	bool nextLevel(); // Comprueba si hay siguiente nivel, si hay, lo carga
 	void loadLevel(std::string filename); // Cargar nivel de archivo
 	// Guardar y cargar partida

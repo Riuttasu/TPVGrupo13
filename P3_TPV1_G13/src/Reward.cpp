@@ -50,10 +50,26 @@ bool Reward::hit(const Rectangle& obj)
 {
 	if (!shot && obj.hasIntersection(body)) {
 		shot = true;
+		applyEffect(type);
 		return true;
 	}
 	return false;
 }
+
+void Reward::applyEffect(int type) {
+	switch (type) {
+		case 0: effectNextLevel(); break;
+		case 1: effectExtraArrows(); break;
+		default: break;
+	}
+}
+void Reward::effectNextLevel() {
+	getState()->requestNextLevel();
+}
+void Reward::effectExtraArrows() {
+	
+}
+
 void Reward::Save(std::ostream& out) const
 {
 	out << "Reward ";
